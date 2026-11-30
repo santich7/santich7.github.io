@@ -763,3 +763,56 @@ figcaption {
     text-align: left;
     line-height: 1.5;
 }
+
+
+/* 11 — Example generated layout diagram */
+
+.generated-layout-diagram {
+    gap: 12px;
+    justify-items: stretch;
+}
+
+.generated-layout-diagram h3 {
+    margin: 0;
+    font-size: 15px;
+}
+
+.generated-layout-diagram svg {
+    display: block;
+    width: 100%;
+    max-width: 760px;
+    height: auto;
+    margin: 0 auto;
+}
+
+.layout-room {
+    fill: #0f151c;
+    stroke: #2f8fd5;
+    stroke-width: 2;
+}
+
+.layout-start {
+    fill: #1b3347;
+}
+
+.layout-connector {
+    fill: #4da5f0;
+}
+
+.layout-room-label {
+    fill: #f0f4f8;
+    font-size: 22px;
+    font-weight: 500;
+    dominant-baseline: middle;
+}
+
+.generated-layout-diagram figcaption {
+    text-align: left;
+    line-height: 1.5;
+}
+
+@media (max-width: 640px) {
+    .layout-room-label {
+        font-size: 18px;
+    }
+}
