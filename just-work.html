@@ -59,18 +59,17 @@
                     <a href="#overview">01 / Overview</a>
                     <a href="#responsibilities">02 / Responsibilities</a>
                     <a href="#multiplayer">03 / Networking</a>
-                    <a href="#voice">04 / C++ programming</a>
-                    <a href="#generation">05 / Procedural generation</a>
-                    <a href="#items">06 / Object-oriented design</a>
-                    <a href="#inventory">07 / Inventory</a>
-                    <a href="#interaction">08 / Interaction architecture</a>
-                    <a href="#objectives">09 / Gameplay systems</a>
-                    <a href="#ai">10 / Enemy AI</a>
-                    <a href="#data">11 / Data-driven systems</a>
-                    <a href="#workflow">12 / Development workflow</a>
-                    <a href="#achievements">13 / Results</a>
-                    <a href="#documentation">14 / Documentation</a>
-                    <a href="#lessons">15 / Reflection</a>
+                    <a href="#generation">04 / Procedural generation</a>
+                    <a href="#items">05 / Object-oriented design</a>
+                    <a href="#inventory">06 / Inventory</a>
+                    <a href="#interaction">07 / Interaction architecture</a>
+                    <a href="#objectives">08 / Gameplay systems</a>
+                    <a href="#ai">09 / Enemy AI</a>
+                    <a href="#data">10 / Data-driven systems</a>
+                    <a href="#workflow">11 / Development workflow</a>
+                    <a href="#achievements">12 / Results</a>
+                    <a href="#documentation">13 / Documentation</a>
+                    <a href="#lessons">14 / Reflection</a>
                 </nav>
             </aside>
 
@@ -151,30 +150,9 @@
                     -->
                 </section>
 
-                <!-- 04 / C++ PROGRAMMING -->
-                <section id="voice">
-                    <p class="eyebrow">04 / C++ programming</p>
-                    <h2>Proximity voice chat replication</h2>
-                    <p>I implemented C++ functionality to make replication work correctly within the proximity voice chat system, integrating it with the existing Blueprint-based game.</p>
-                    <div class="callout">
-                        <strong>Contribution boundary</strong>
-                        <p>My work focused on replication functionality, not building an entire audio capture, transport and playback stack from scratch.</p>
-                    </div>
-                    <!-- Uncomment after adding your original screenshot to assets/.
-                    <figure class="media">
-                        <img
-                            src="assets/just-work-voice-code.jpg"
-                            alt="C++ voice replication code"
-                            loading="lazy"
-                        >
-                        <figcaption>Original C++ implementation.</figcaption>
-                    </figure>
-                    -->
-                </section>
-
                 <!-- 05 / PROCEDURAL GENERATION -->
                 <section id="generation">
-                    <p class="eyebrow">05 / Procedural generation</p>
+                    <p class="eyebrow">04 / Procedural generation</p>
                     <h2>Seed-based modular level generation</h2>
                     <p>I designed a Blueprint-based generator that assembles interconnected industrial rooms from a predefined array of room actors. The seed controls room selection so that the same seed can reproduce the room distribution in the documented implementation.</p>
                     <h3>Generation algorithm</h3>
@@ -331,7 +309,7 @@
 
                 <!-- 06 / OBJECT-ORIENTED DESIGN -->
                 <section id="items">
-                    <p class="eyebrow">06 / Object-oriented design</p>
+                    <p class="eyebrow">05 / Object-oriented design</p>
                     <h2>Reusable item architecture</h2>
                     <p>To avoid duplicating item logic, I created a shared base Actor class in Blueprints. Individual items inherit from it and customize their own values.</p>
                     <ul class="feature-list">
@@ -386,7 +364,7 @@
 
                 <!-- 07 / INVENTORY -->
                 <section id="inventory">
-                    <p class="eyebrow">07 / Inventory</p>
+                    <p class="eyebrow">06 / Inventory</p>
                     <h2>Four-slot inventory and actor lifecycle</h2>
                     <p>I implemented a four-slot inventory supporting pickup, selection, usage and dropping. The original system uses CurrentSlot to track the active index and MaxSlots to represent the maximum index (3, with zero-based indexing).</p>
                     <h3>Pickup and reuse</h3>
@@ -432,7 +410,7 @@
 
                 <!-- 08 / INTERACTION ARCHITECTURE -->
                 <section id="interaction">
-                    <p class="eyebrow">08 / Interaction architecture</p>
+                    <p class="eyebrow">07 / Interaction architecture</p>
                     <h2>Interface-based contextual interactions</h2>
                     <p>A shared camera-based Line Trace returns a Hit Result, which I use to identify actor capabilities and component tags. This separates detection from the individual interaction behaviors.</p>
                     <ul class="feature-list">
@@ -495,7 +473,7 @@
 
                 <!-- 09 / GAMEPLAY SYSTEMS -->
                 <section id="objectives">
-                    <p class="eyebrow">09 / Gameplay systems</p>
+                    <p class="eyebrow">08 / Gameplay systems</p>
                     <h2>Dynamic objectives and generator repair</h2>
                     <p>Generator repair illustrates how procedural generation, item management and contextual interactions connect into gameplay progression.</p>
                     <h3>Original academic implementation</h3>
@@ -544,7 +522,7 @@
 
                 <!-- 10 / ENEMY AI -->
                 <section id="ai">
-                    <p class="eyebrow">10 / Enemy AI</p>
+                    <p class="eyebrow">9 / Enemy AI</p>
                     <h2>Enemy behaviors and environmental hazards</h2>
                     <p>I developed distinct threat behaviors in Blueprints. The Watcher patrols the laboratory, responds to sound and detects the player. The golden statue moves when it is not being observed, while floating energy hazards kill on contact.</p>
                     <p>These behaviors create different gameplay rules for exploration and stealth. The original report includes a screenshot of Watcher AI debugging.</p>
@@ -562,7 +540,7 @@
 
                 <!-- 11 / DATA-DRIVEN SYSTEMS -->
                 <section id="data">
-                    <p class="eyebrow">11 / Data-driven systems</p>
+                    <p class="eyebrow">10 / Data-driven systems</p>
                     <h2>Automated subtitles</h2>
                     <p>I used Unreal Engine Data Tables to organize subtitle phrases associated with in-game audio recordings. Separating text content from gameplay logic allows dialogue entries to be managed without hardcoding every phrase in gameplay Blueprints.</p>
                     <!-- Uncomment after adding your original screenshot to assets/.
@@ -579,7 +557,7 @@
 
                 <!-- 12 / DEVELOPMENT WORKFLOW -->
                 <section id="workflow">
-                    <p class="eyebrow">12 / Development workflow</p>
+                    <p class="eyebrow">11 / Development workflow</p>
                     <h2>Version control, testing and production</h2>
                     <p>I organized the original six-month project using a Game Design Document and a weekly Gantt schedule, maintaining a playable version during development.</p>
                     <p>I used Diversion for version control, recording changes and maintaining restoration points so that new mechanics could be tested without losing stable versions.</p>
@@ -598,7 +576,7 @@
 
                 <!-- 13 / RESULTS -->
                 <section id="achievements">
-                    <p class="eyebrow">13 / Results</p>
+                    <p class="eyebrow">12 / Results</p>
                     <h2>Project milestones</h2>
                     <div class="system-grid achievements">
                         <div class="panel">
@@ -622,14 +600,14 @@
 
                 <!-- 14 / DOCUMENTATION -->
                 <section id="documentation">
-                    <p class="eyebrow">14 / Documentation</p>
+                    <p class="eyebrow">13 / Documentation</p>
                     <h2>Original development report</h2>
                     <p>My original academic development report documents the initial single-player project, including implementation screenshots, a procedural generation flowchart, object and interaction architecture, task logic, version control and production methodology.</p>
                     <p>The report is written in Spanish with an English abstract. It predates the online multiplayer expansion and does not document the later C++ voice replication implementation.</p>
                     
                     <a
                         class="button"
-                        href="assets/documents/just-work-report.pdf"
+                        href="assets/just-work-report.pdf"
                         target="_blank"
                         rel="noopener noreferrer"
                     >
@@ -640,7 +618,7 @@
 
                 <!-- 15 / REFLECTION -->
                 <section id="lessons">
-                    <p class="eyebrow">15 / Reflection</p>
+                    <p class="eyebrow">14 / Reflection</p>
                     <h2>What I learned</h2>
                     <p>Developing and releasing Just Work independently gave me experience connecting gameplay systems, reasoning about actor lifecycles, designing reusable interfaces and iterating on procedural algorithms. Expanding the project into a multiplayer game introduced additional networking and replication challenges.</p>
                     <p>The project reinforced the importance of documentation, version control, testing and making technical decisions within production constraints.</p>
