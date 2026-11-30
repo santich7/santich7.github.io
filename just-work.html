@@ -1,1 +1,236 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Just Work | Santi Cortiña</title><link rel="stylesheet" href="style.css"></head><body><header><nav class="wrap"><a class="logo" href="index.html">SC<span>.</span></a><a class="textlink" href="index.html#projects">← All projects</a></nav></header><main class="wrap detail"><p class="eyebrow">SOLO DEVELOPMENT / UNREAL ENGINE 5</p><h1>Just Work</h1><p class="intro">A commercially released online cooperative horror game for up to four players. I independently developed the project, primarily using Blueprints, with C++ functionality for proximity voice chat replication.</p><h2>Multiplayer architecture</h2><ul><li>Session management, lobby functionality and server travel.</li><li>Replicated gameplay systems using Unreal Engine’s client-server framework.</li><li>C++ implementation work focused on correct voice chat replication.</li></ul><h2>Procedural generation</h2><p>Seed-based room generation using a room pool, exit connections, overlap validation and unused exit closure.</p><div class="note">Conceptual flow: Seed → Room selection → Placement validation → Room spawn → Repeat → Close unused exits.</div><h2>Gameplay and data</h2><p>Inventory, interactive objects, cooperative tasks and data tables for recorded dialogue subtitles.</p><h2>Results</h2><p>Released on Steam Early Access, nominated for Premios Lola Gaos and showcased at OWN Valencia / DreamHack.</p><a class="btn primary" href="https://store.steampowered.com/app/3819030/Just_Work/">View on Steam ↗</a></main><footer class="wrap"><span>© 2026 Santi Cortiña</span><a href="index.html">Home ↑</a></footer></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Just Work — technical case study by Santi Cortiña. Multiplayer, procedural generation and gameplay programming in Unreal Engine 5.">
+    <title>Just Work | Santi Cortiña</title>
+    <link rel="stylesheet" href="just-work.css">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <nav class="wrap navigation" aria-label="Main navigation">
+            <a class="logo" href="index.html">SC<span>.</span></a>
+            <a class="back-link" href="index.html#projects">← All projects</a>
+        </nav>
+    </header>
+
+    <main id="main" class="wrap">
+        <!-- PROJECT HEADER -->
+        <section class="hero">
+            <p class="eyebrow">Featured project / Solo development</p>
+            <h1>Just Work<span>.</span></h1>
+            <p class="subtitle">Multiplayer Gameplay &amp; Systems Programming</p>
+            <p class="intro">An independently developed online cooperative horror game for up to four players, commercially released on Steam.</p>
+            <div class="tags">
+                <span>Unreal Engine 5</span>
+                <span>Blueprints</span>
+                <span>C++</span>
+                <span>Networking</span>
+            </div>
+            <div class="actions">
+                <a class="button primary" href="https://store.steampowered.com/app/3819030/Just_Work/" target="_blank" rel="noopener noreferrer">View on Steam ↗</a>
+                <a class="button" href="#multiplayer">Technical breakdown ↓</a>
+            </div>
+            <!-- Replace the cover content with your actual screenshot:
+                 <img src="assets/just-work.jpg" alt="Just Work gameplay">
+            -->
+            <div class="project-cover">
+                <p>DUCKLOOPSTUDIOS</p>
+                <strong>JUST<br>WORK<span>.</span></strong>
+                <p>ONLINE CO-OP HORROR</p>
+            </div>
+            <dl class="metadata">
+                <div><dt>Role</dt><dd>Solo Game Developer</dd></div>
+                <div><dt>Engine</dt><dd>Unreal Engine 5</dd></div>
+                <div><dt>Languages</dt><dd>Blueprints / C++</dd></div>
+                <div><dt>Platform</dt><dd>PC / Steam</dd></div>
+                <div><dt>Players</dt><dd>1–4 online</dd></div>
+                <div><dt>Release</dt><dd>Steam Early Access</dd></div>
+            </dl>
+        </section>
+
+        <div class="case-layout">
+            <aside class="sidebar">
+                <nav aria-label="Case study contents">
+                    <p class="eyebrow">Contents</p>
+                    <a href="#overview">01 / Overview</a>
+                    <a href="#responsibilities">02 / Responsibilities</a>
+                    <a href="#multiplayer">03 / Multiplayer</a>
+                    <a href="#generation">04 / Procedural generation</a>
+                    <a href="#voice">05 / C++ voice chat</a>
+                    <a href="#gameplay">06 / Gameplay systems</a>
+                    <a href="#data">07 / Data-driven systems</a>
+                    <a href="#challenges">08 / Technical challenges</a>
+                    <a href="#achievements">09 / Achievements</a>
+                    <a href="#lessons">10 / Lessons learned</a>
+                </nav>
+            </aside>
+
+            <article class="case-study">
+                <section id="overview">
+                    <p class="eyebrow">01 / Overview</p>
+                    <h2>Project overview</h2>
+                    <p>Just Work is an online cooperative horror game in which players explore a procedurally generated industrial facility, complete tasks, collect valuable items, manage resources and survive hostile entities.</p>
+                    <p>I developed the project independently under DuckLoopStudios, taking responsibility for gameplay programming, multiplayer systems, technical design, testing and commercial release. Most gameplay systems were built using Blueprints, with C++ functionality implemented for voice chat replication.</p>
+                    <!-- Add a real gameplay screenshot or trailer here.
+                    <figure class="media">
+                        <img src="assets/just-work-gameplay.jpg" alt="Players exploring the industrial facility">
+                        <figcaption>Gameplay in Just Work.</figcaption>
+                    </figure>
+                    -->
+                </section>
+
+                <section id="responsibilities">
+                    <p class="eyebrow">02 / Responsibilities</p>
+                    <h2>My responsibilities</h2>
+                    <ul class="feature-list">
+                        <li>Gameplay programming and interaction systems.</li>
+                        <li>Multiplayer networking and replication.</li>
+                        <li>C++ voice chat replication functionality.</li>
+                        <li>Seed-based procedural level generation.</li>
+                        <li>Inventory, economy and cooperative tasks.</li>
+                        <li>Online sessions, lobbies and server travel.</li>
+                        <li>Enemy and anomaly behaviors.</li>
+                        <li>Data-driven subtitle management.</li>
+                        <li>Level design, testing, debugging and release.</li>
+                    </ul>
+                </section>
+
+                <section id="multiplayer">
+                    <p class="eyebrow">03 / Networking</p>
+                    <h2>Multiplayer architecture</h2>
+                    <p>The game uses Unreal Engine's client-server networking model. I worked with the replication framework, GameState, PlayerState, online sessions and server travel to support cooperative gameplay.</p>
+                    <ul class="feature-list">
+                        <li>Replicated gameplay actors and state.</li>
+                        <li>Multiplayer interactions and shared objectives.</li>
+                        <li>Session creation, discovery and lobby management.</li>
+                        <li>Transitions between lobby and gameplay levels.</li>
+                    </ul>
+                    <figure class="diagram">
+                        <div class="network-server node">
+                            <strong>Server</strong>
+                            <small>Shared gameplay state</small>
+                        </div>
+                        <div class="network-connector" aria-hidden="true">↕</div>
+                        <div class="network-label">Unreal Engine replication</div>
+                        <div class="network-clients">
+                            <div class="node">Client A</div>
+                            <div class="node">Client B</div>
+                            <div class="node">Client C</div>
+                        </div>
+                        <figcaption>Conceptual client-server diagram; not an exact deployment topology.</figcaption>
+                    </figure>
+                </section>
+
+                <section id="generation">
+                    <p class="eyebrow">04 / Systems programming</p>
+                    <h2>Procedural level generation</h2>
+                    <p>I implemented a modular room generation system using Blueprints. It combines predefined room modules, connection points, a generation seed and spatial validation rules to create varied facility layouts.</p>
+                    <p>Generation seeds can be stored and consulted. Room placement is constrained by overlap checks, available exits and a configurable maximum room count. Unused exits are closed when the layout is finalized.</p>
+                    <figure class="diagram pipeline">
+                        <div class="node"><strong>01 — Initialize seed</strong><small>Configure generation</small></div>
+                        <span class="arrow" aria-hidden="true">↓</span>
+                        <div class="node"><strong>02 — Select room</strong><small>Choose a module from the room pool</small></div>
+                        <span class="arrow" aria-hidden="true">↓</span>
+                        <div class="node"><strong>03 — Align connection</strong><small>Match room exits</small></div>
+                        <span class="arrow" aria-hidden="true">↓</span>
+                        <div class="node validation"><strong>04 — Validate placement</strong><small>Check spatial overlap</small></div>
+                        <div class="branches">
+                            <div><span class="arrow" aria-hidden="true">↙</span><div class="node rejected"><strong>Invalid</strong><small>Reject placement</small></div></div>
+                            <div><span class="arrow" aria-hidden="true">↘</span><div class="node"><strong>Valid</strong><small>Register room</small></div></div>
+                        </div>
+                        <p class="diagram-note">Continue generation until the layout is complete.</p>
+                        <div class="node"><strong>05 — Finalize layout</strong><small>Close unused connections</small></div>
+                        <figcaption>Conceptual generation flow, simplified for readability.</figcaption>
+                    </figure>
+                    <!-- Add your actual generator Blueprint screenshot here. -->
+                </section>
+
+                <section id="voice">
+                    <p class="eyebrow">05 / C++ programming</p>
+                    <h2>Proximity voice chat replication</h2>
+                    <p>Just Work features proximity-based voice communication. While the majority of gameplay was implemented with Blueprints, I wrote C++ functionality to address replication requirements in the voice chat system.</p>
+                    <p>This required integrating C++ with the existing Unreal Engine gameplay systems and ensuring voice-related state could be synchronized across connected players.</p>
+                    <div class="callout">
+                        <strong>My contribution</strong>
+                        <p>C++ implementation focused on replication, rather than a complete audio capture, transport and playback stack built from scratch.</p>
+                    </div>
+                    <!-- Insert a verified code excerpt and describe its actual behavior here. -->
+                </section>
+
+                <section id="gameplay">
+                    <p class="eyebrow">06 / Gameplay programming</p>
+                    <h2>Core gameplay systems</h2>
+                    <div class="system-grid">
+                        <div class="panel"><span class="number">01</span><h3>Inventory</h3><p>Four-slot inventory for collecting, selecting and using items.</p></div>
+                        <div class="panel"><span class="number">02</span><h3>Interactions</h3><p>Interactive equipment, environmental objects and cooperative objectives.</p></div>
+                        <div class="panel"><span class="number">03</span><h3>Task systems</h3><p>Electrical generators, ventilation, water treatment and scanning equipment.</p></div>
+                        <div class="panel"><span class="number">04</span><h3>Economy</h3><p>Item collection, purchasing and selling mechanics.</p></div>
+                        <div class="panel"><span class="number">05</span><h3>Enemies &amp; anomalies</h3><p>Hostile entities and environmental hazards with distinct gameplay rules.</p></div>
+                    </div>
+                </section>
+
+                <section id="data">
+                    <p class="eyebrow">07 / Data-driven development</p>
+                    <h2>Data-driven subtitle system</h2>
+                    <p>I used Unreal Engine Data Tables to organize subtitle text associated with in-game audio recordings. Separating dialogue content from gameplay logic made it possible to manage text without hardcoding individual entries in gameplay Blueprints.</p>
+                    <div class="data-flow" aria-label="Conceptual subtitle data flow">
+                        <div class="node">Data Table</div><span aria-hidden="true">→</span>
+                        <div class="node">Gameplay logic</div><span aria-hidden="true">→</span>
+                        <div class="node">Subtitles</div>
+                    </div>
+                </section>
+
+                <section id="challenges">
+                    <p class="eyebrow">08 / Problem solving</p>
+                    <h2>Technical challenges</h2>
+                    <div class="challenge panel">
+                        <h3>Room overlap prevention</h3>
+                        <dl>
+                            <dt>Problem</dt><dd>Procedurally selected rooms could overlap previously placed modules.</dd>
+                            <dt>Solution</dt><dd>Use spatial overlap validation to identify invalid room placements.</dd>
+                            <dt>Result</dt><dd>Invalid placements can be rejected before they become part of the final layout.</dd>
+                        </dl>
+                    </div>
+                    <div class="challenge panel">
+                        <h3>Voice chat replication</h3>
+                        <dl>
+                            <dt>Problem</dt><dd>Voice-related functionality needed to work correctly across networked players.</dd>
+                            <dt>Solution</dt><dd>Implement C++ functionality to address the voice system's replication requirements.</dd>
+                            <dt>Result</dt><dd>Proximity voice chat was integrated into the multiplayer game.</dd>
+                        </dl>
+                    </div>
+                    <!-- Add more verified challenges, including concrete bugs and fixes. -->
+                </section>
+
+                <section id="achievements">
+                    <p class="eyebrow">09 / Results</p>
+                    <h2>Achievements</h2>
+                    <div class="system-grid achievements">
+                        <div class="panel"><h3>Steam release</h3><p>Commercial Early Access publication.</p></div>
+                        <div class="panel"><h3>Premios Lola Gaos</h3><p>Award nomination.</p></div>
+                        <div class="panel"><h3>OWN Valencia</h3><p>Public game showcase.</p></div>
+                        <div class="panel"><h3>Solo development</h3><p>Ownership of the full development lifecycle.</p></div>
+                    </div>
+                </section>
+
+                <section id="lessons">
+                    <p class="eyebrow">10 / Reflection</p>
+                    <h2>What I learned</h2>
+                    <p>Developing and releasing Just Work independently strengthened my understanding of multiplayer networking, gameplay architecture, procedural generation and technical problem-solving.</p>
+                    <p>It also reinforced the importance of iterative testing, maintainable systems and balancing technical decisions with production constraints. Taking a project from prototype to commercial release gave me practical experience across the full game development lifecycle.</p>
+                    <a class="button primary" href="https://store.steampowered.com/app/3819030/Just_Work/" target="_blank" rel="noopener noreferrer">Explore Just Work on Steam ↗</a>
+                </section>
+            </article>
+        </div>
+    </main>
+
+    <footer class="wrap footer">
+        <span>© 2026 Santi Cortiña</span>
+        <a href="index.html#projects">← All projects</a>
+        <a href="#main">Back to top ↑</a>
+    </footer>
+</body>
+</html>
