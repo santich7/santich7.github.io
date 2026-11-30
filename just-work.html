@@ -34,14 +34,14 @@
                 <a class="button" href="#multiplayer">Technical breakdown ↓</a>
                 <a class="button" href="#documentation">Project documentation</a>
             </div>
-           <div class="project-cover">
-
-            <img
-                src="assets/JustWorkCover.png"
-                alt="Just Work gameplay"
-            >
-
-        </div>
+            <!-- Replace the cover content with your actual screenshot:
+                 <img src="assets/just-work.jpg" alt="Just Work gameplay">
+            -->
+            <div class="project-cover">
+                <p>DUCKLOOPSTUDIOS</p>
+                <strong>JUST<br>WORK<span>.</span></strong>
+                <p>ONLINE CO-OP HORROR</p>
+            </div>
             <dl class="metadata">
                 <div><dt>Role</dt><dd>Solo Game Developer</dd></div>
                 <div><dt>Engine</dt><dd>Unreal Engine 5</dd></div>
@@ -84,7 +84,7 @@
                     <p>Most gameplay systems were developed using Unreal Engine Blueprints. My C++ contribution focused on replication functionality for the proximity voice chat system.</p>
                     <div class="callout">
                         <strong>Scope of this case study</strong>
-                        <p>The original development report documents the single-player implementation. Multiplayer describe my later commercial development; the academic report does not cover those implementations.</p>
+                        <p>The original development report documents the single-player implementation. Multiplayer and C++ voice replication describe my later commercial development; the academic report does not cover those implementations.</p>
                     </div>
                     <!-- Uncomment after adding your original screenshot to assets/.
                     <figure class="media">
@@ -185,32 +185,62 @@
                         <li>Repeat until the configured maximum room count is reached.</li>
                         <li>Traverse generated rooms and spawn wall actors at unused Arrow Components.</li>
                     </ul>
-                    <figure class="diagram pipeline">
-                        <div class="node">
-                            <strong>Initialize seed</strong>
-                            <small>Spawn the starting room</small>
-                        </div>
-                        <span class="arrow" aria-hidden="true">↓</span>
-                        <div class="node">
-                            <strong>Select exit and room</strong>
-                            <small>Arrow Component + room array</small>
-                        </div>
-                        <span class="arrow" aria-hidden="true">↓</span>
-                        <div class="node">
-                            <strong>Validate placement</strong>
-                            <small>FloorOverlap collision check; retry another exit if invalid</small>
-                        </div>
-                        <span class="arrow" aria-hidden="true">↓</span>
-                        <div class="node">
-                            <strong>Continue expansion</strong>
-                            <small>Repeat until the configured room limit</small>
-                        </div>
-                        <span class="arrow" aria-hidden="true">↓</span>
-                        <div class="node">
-                            <strong>Close unused exits</strong>
-                            <small>Spawn wall actors at remaining connection points</small>
-                        </div>
-                        <figcaption>Simplified algorithm based on the original development report, pp. 41–45.</figcaption>
+                    <figure class="diagram generation-flowchart">
+                        <h3>Procedural Generation Algorithm</h3>
+                        <svg
+                            viewBox="0 0 450 555"
+                            role="img"
+                            aria-labelledby="generation-title generation-desc"
+                            xmlns="http://www.w3.org/2000/svg"
+                        >
+                            <title id="generation-title">Procedural generation algorithm</title>
+                            <desc id="generation-desc">Initialize the seed, spawn the initial room, select an exit and room, validate FloorOverlap, register valid rooms and repeat until the room limit is reached. Invalid placements return to room selection. Finally close unused exits.</desc>
+                            <defs>
+                                <marker id="gen-normal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                                    <path d="M1 1 L9 5 L1 9" fill="none" stroke="#85919e" stroke-width="1.3"/>
+                                </marker>
+                                <marker id="gen-retry" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                                    <path d="M1 1 L9 5 L1 9" fill="none" stroke="#4387bd" stroke-width="1.3"/>
+                                </marker>
+                                <marker id="gen-invalid" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                                    <path d="M1 1 L9 5 L1 9" fill="none" stroke="#d7a13b" stroke-width="1.3"/>
+                                </marker>
+                            </defs>
+
+                            <!-- Main flow -->
+                            <path class="gen-main-line" d="M225 60 V87" marker-end="url(#gen-normal)"/>
+                            <path class="gen-main-line" d="M225 135 V162" marker-end="url(#gen-normal)"/>
+                            <path class="gen-main-line" d="M225 210 V237" marker-end="url(#gen-normal)"/>
+                            <path class="gen-main-line" d="M225 285 V312" marker-end="url(#gen-normal)"/>
+                            <path class="gen-main-line" d="M225 360 V387" marker-end="url(#gen-normal)"/>
+                            <path class="gen-main-line" d="M225 435 V478" marker-end="url(#gen-normal)"/>
+
+                            <!-- Retry paths -->
+                            <path class="gen-invalid-line" d="M380 261 H430 V186 H380" marker-end="url(#gen-invalid)"/>
+                            <path class="gen-retry-line" d="M70 411 H20 V186 H70" marker-end="url(#gen-retry)"/>
+                            <text class="gen-label gen-invalid-label" x="389" y="250">Invalid</text>
+                            <text class="gen-label gen-retry-label" x="33" y="370">No</text>
+                            <text class="gen-label" x="239" y="460">Yes</text>
+
+                            <!-- Algorithm steps -->
+                            <rect class="gen-step" x="70" y="12" width="310" height="48" rx="8"/>
+                            <text class="gen-step-label" x="225" y="36" text-anchor="middle" dominant-baseline="middle">Initialize seed</text>
+                            <rect class="gen-step" x="70" y="87" width="310" height="48" rx="8"/>
+                            <text class="gen-step-label" x="225" y="111" text-anchor="middle" dominant-baseline="middle">Spawn initial room</text>
+                            <rect class="gen-step" x="70" y="162" width="310" height="48" rx="8"/>
+                            <text class="gen-step-label" x="225" y="186" text-anchor="middle" dominant-baseline="middle">Select exit and room from pool</text>
+                            <rect class="gen-decision" x="70" y="237" width="310" height="48" rx="8"/>
+                            <text class="gen-step-label" x="225" y="261" text-anchor="middle" dominant-baseline="middle">Check FloorOverlap</text>
+                            <rect class="gen-step" x="70" y="312" width="310" height="48" rx="8"/>
+                            <text class="gen-step-label" x="225" y="336" text-anchor="middle" dominant-baseline="middle">Register valid room</text>
+                            <rect class="gen-decision" x="70" y="387" width="310" height="48" rx="8"/>
+                            <text class="gen-step-label" x="225" y="411" text-anchor="middle" dominant-baseline="middle">Maximum room count reached?</text>
+                            <rect class="gen-step" x="70" y="478" width="310" height="48" rx="8"/>
+                            <text class="gen-step-label" x="225" y="502" text-anchor="middle" dominant-baseline="middle">Close unused exits</text>
+                        </svg>
+                        <figcaption>
+                            Simplified diagram based on the implementation described in the original development report (pp. 41–45).
+                        </figcaption>
                     </figure>
                     <h3>Module requirements</h3>
                     <ul class="feature-list">
@@ -265,22 +295,36 @@
                         <li>Sale value for the economy system; zero identifies non-sellable items.</li>
                         <li>Class reference for identification and later item management.</li>
                     </ul>
-                    <figure class="diagram pipeline">
-                        <div class="node">
-                            <strong>Base item Actor</strong>
-                            <small>Shared mesh, name, sale value and class reference</small>
+                    <figure class="diagram tree-diagram">
+                        <div class="tree-title">Object-oriented item architecture</div>
+                        <div class="node tree-base">
+                            <span class="tree-label">BASE ACTOR CLASS</span>
+                            <strong>Item</strong>
+                            <div class="tree-properties">
+                                <span>+ Static Mesh</span>
+                                <span>+ Item Name</span>
+                                <span>+ Sale Value</span>
+                                <span>+ Class Reference</span>
+                            </div>
                         </div>
-                        <span class="arrow" aria-hidden="true">↓</span>
-                        <div class="node">
-                            <strong>Derived items</strong>
-                            <small>Individual item properties</small>
+                        <svg class="tree-connector" viewBox="0 0 300 36" preserveAspectRatio="none" aria-hidden="true">
+                            <path d="M150 0 V36 M50 36 V15 H250 V36" />
+                        </svg>
+                        <div class="tree-children">
+                            <div class="node">
+                                <strong>Fuse</strong>
+                                <small>Derived item</small>
+                            </div>
+                            <div class="node">
+                                <strong>Access Card</strong>
+                                <small>Derived item</small>
+                            </div>
+                            <div class="node">
+                                <strong>Valuable Item</strong>
+                                <small>Derived item</small>
+                            </div>
                         </div>
-                        <span class="arrow" aria-hidden="true">↓</span>
-                        <div class="node">
-                            <strong>Gameplay systems</strong>
-                            <small>Inventory, scanner, contextual UI and shop</small>
-                        </div>
-                        <figcaption>Conceptual summary of the item architecture described in the original report, pp. 45–47.</figcaption>
+                        <figcaption>Conceptual illustration of inheritance and reuse — original report, pp. 45–47.</figcaption>
                     </figure>
                     <p>This shared structure provides a foundation for multiple gameplay systems and allows new items to be created by configuring inherited properties instead of duplicating common logic.</p>
                     <!-- Uncomment after adding your original screenshot to assets/.
@@ -351,22 +395,35 @@
                         <li><code>BPI Objetos</code> — Blueprint Interface for collectible items and inventory integration.</li>
                         <li>Component Tags — context-specific actions, such as a held access card interacting with a component tagged <code>Lector_Tarjeta</code> to activate the elevator.</li>
                     </ul>
-                    <figure class="diagram pipeline">
+                    <figure class="diagram tree-diagram">
+                        <div class="tree-title">Interface-based contextual interactions</div>
                         <div class="node">
-                            <strong>Player camera</strong>
+                            <strong>Player Camera</strong>
                             <small>Line Trace</small>
                         </div>
-                        <span class="arrow" aria-hidden="true">↓</span>
+                        <span class="tree-arrow" aria-hidden="true">↓</span>
                         <div class="node">
                             <strong>Hit Result</strong>
-                            <small>Inspect actor interfaces and component tags</small>
+                            <small>Actor interfaces &amp; component tags</small>
                         </div>
-                        <span class="arrow" aria-hidden="true">↓</span>
-                        <div class="node">
-                            <strong>Dispatch interaction</strong>
-                            <small>Physical pickup, inventory pickup or contextual action</small>
+                        <svg class="tree-connector" viewBox="0 0 300 36" preserveAspectRatio="none" aria-hidden="true">
+                            <path d="M150 0 V36 M50 36 V15 H250 V36" />
+                        </svg>
+                        <div class="tree-children">
+                            <div class="node">
+                                <strong>InteractuarFisico</strong>
+                                <small>Physics Handle</small>
+                            </div>
+                            <div class="node">
+                                <strong>BPI Objetos</strong>
+                                <small>Inventory pickup</small>
+                            </div>
+                            <div class="node">
+                                <strong>Component Tags</strong>
+                                <small>Contextual action</small>
+                            </div>
                         </div>
-                        <figcaption>Conceptual interaction flow based on the original report, pp. 49–51.</figcaption>
+                        <figcaption>Conceptual representation of the interaction system — original report, pp. 49–51.</figcaption>
                     </figure>
                     <p>New interactions can reuse the detection mechanism rather than requiring a separate trace for each object type.</p>
                     <!-- Uncomment after adding your original screenshot to assets/.
@@ -524,7 +581,7 @@
                     <h2>Original development report</h2>
                     <p>My original academic development report documents the initial single-player project, including implementation screenshots, a procedural generation flowchart, object and interaction architecture, task logic, version control and production methodology.</p>
                     <p>The report is written in Spanish with an English abstract. It predates the online multiplayer expansion and does not document the later C++ voice replication implementation.</p>
-                    
+                    <!-- Publish a reviewed copy of the report before enabling this link.
                     <a
                         class="button"
                         href="assets/documents/just-work-report.pdf"
@@ -533,7 +590,7 @@
                     >
                         Read original development report (PDF)
                     </a>
-                   
+                    -->
                 </section>
 
                 <!-- 15 / REFLECTION -->
