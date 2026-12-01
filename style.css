@@ -11,3 +11,55 @@
     line-height: 1.5;
     margin: 8px 0;
 }
+/* ========================================
+   AI Usage & Transparency
+   ======================================== */
+
+.ai-transparency {
+    max-width: 1100px;
+    margin: 60px auto 40px;
+    padding: 0 24px;
+}
+
+.ai-transparency h2 {
+    color: #eef2f7;
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.ai-transparency-content {
+    background: #141a22;
+    border: 1px solid #303944;
+    border-left: 3px solid #8bd5ef;
+    border-radius: 8px;
+    padding: 24px;
+}
+
+.ai-transparency-content p {
+    color: #aab5c5;
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 0 0 12px;
+}
+
+.ai-transparency-content p:last-child {
+    margin-bottom: 0;
+}
+
+/* Responsive layout */
+
+@media (max-width: 600px) {
+    .ai-transparency {
+        margin: 40px auto 24px;
+        padding: 0 16px;
+    }
+
+    .ai-transparency-content {
+        padding: 18px;
+    }
+
+    .ai-transparency h2 {
+        font-size: 20px;
+    }
+}
