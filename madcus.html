@@ -1,1 +1,621 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Madcus Show | Santi Cortiña</title><link rel="stylesheet" href="style.css"></head><body><header><nav class="wrap"><a class="logo" href="index.html">SC<span>.</span></a><a class="textlink" href="index.html#projects">← All projects</a></nav></header><main class="wrap detail"><p class="eyebrow">UNREAL ENGINE / BLUEPRINTS / TEAM PROJECT</p><h1>Madcus Show</h1><p class="intro">A collaborative horror game project with a publicly available Steam demo.</p><h2>My contribution</h2><ul><li>Gameplay mechanics and interactive systems using Blueprints.</li><li>Level design and gameplay progression.</li><li>Collaboration within a multidisciplinary team.</li></ul><a class="btn primary" href="https://store.steampowered.com/app/2376380/Madcus_Show/">View on Steam ↗</a></main><footer class="wrap"><span>© 2026 Santi Cortiña</span><a href="index.html">Home ↑</a></footer></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Madcus Show — gameplay programming and level design case study by Santi Cortiña.">
+    <title>Madcus Show | Santi Cortiña</title>
+    <link rel="stylesheet" href="madcus.css">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <nav class="wrap navigation" aria-label="Main navigation">
+            <a class="logo" href="index.html">SC<span>.</span></a>
+            <a class="back-link" href="index.html#projects">← All projects</a>
+        </nav>
+    </header>
+    <main id="main" class="wrap">
+        <section class="hero">
+            <p class="eyebrow">Collaborative project / Public Steam demo</p>
+            <h1>Madcus Show<span>.</span></h1>
+            <p class="subtitle">Gameplay Programming &amp; Level Design</p>
+            <p class="intro">My second game project: a first-person horror and puzzle demo for which I implemented all programming and level design, supported by three 3D modelling collaborators.</p>
+            <div class="tags">
+                <span>Unreal Engine</span>
+                <span>Blueprints</span>
+                <span>Gameplay Programming</span>
+                <span>Level Design</span>
+            </div>
+            <div class="actions">
+                <a class="button primary" href="https://store.steampowered.com/app/2376380/Madcus_Show/" target="_blank" rel="noopener noreferrer">View on Steam ↗</a>
+                <a class="button" href="#overview">Technical breakdown ↓</a>
+            </div>
+            <!-- Replace this cover with your real screenshot if available. -->
+            <div class="project-cover madcus-cover">
+                <p>DUCKLOOPSTUDIOS</p>
+                <strong>MADCUS<br>SHOW<span>.</span></strong>
+                <p>FIRST-PERSON HORROR / PUZZLE</p>
+            </div>
+            <dl class="metadata">
+                <div>
+                    <dt>Role</dt>
+                    <dd>Gameplay Programmer &amp; Level Designer</dd>
+                </div>
+                <div>
+                    <dt>Engine</dt>
+                    <dd>Unreal Engine</dd>
+                </div>
+                <div>
+                    <dt>Language</dt>
+                    <dd>Blueprints</dd>
+                </div>
+                <div>
+                    <dt>Team</dt>
+                    <dd>4 contributors including myself</dd>
+                </div>
+                <div>
+                    <dt>Platform</dt>
+                    <dd>Windows / Steam</dd>
+                </div>
+                <div>
+                    <dt>Demo release</dt>
+                    <dd>18 August 2023</dd>
+                </div>
+                <div>
+                    <dt>Development time</dt>
+                    <dd>3 months</dd>
+                </div>
+            </dl>
+        </section>
+        <div class="case-layout">
+            <aside class="sidebar">
+                <nav aria-label="Case study contents">
+                    <p class="eyebrow">Contents</p>
+                    <a href="#overview">01 / Project overview</a>
+                    <a href="#ownership">02 / Responsibilities</a>
+                    <a href="#programming">03 / Gameplay architecture</a>
+                    <a href="#ai">04 / Enemy AI</a>
+                    <a href="#lighting">05 / Day/night puzzle</a>
+                    <a href="#pipes">06 / Pipe rotation puzzle</a>
+                    <a href="#respawn">07 / Death and respawning</a>
+                    <a href="#levels">08 / Level design</a>
+                    <a href="#collaboration">09 / Collaboration</a>
+                    <a href="#delivery">10 / Delivery</a>
+                    <a href="#reflection">11 / Technical takeaways</a>
+                </nav>
+            </aside>
+            <article class="case-study">
+                <!-- 01 / PROJECT OVERVIEW -->
+                <section id="overview">
+                    <p class="eyebrow">01 / Project overview</p>
+                    <h2>From concept to a public playable demo</h2>
+                    <p>
+                     Madcus Show was my second game development project. It is a first-person horror and puzzle adventure set in Marcus Circus, a mysterious circus powered by an unusual crystal. Exploration, escape and puzzle solving form the core of its gameplay premise.
+                    </p>
+                    <p>
+                     I was responsible for the complete programming and level design of the demo in Unreal Engine Blueprints. Three other contributors supported the project by creating 3D models. My role was to bring the gameplay and environments together into a playable experience.
+                    </p>
+                    <div class="callout">
+                     <strong>
+                      Delivered milestone
+                     </strong>
+                     <p>
+                      The demo was released on Steam on 18 August 2023. This case study focuses on the demo rather than claiming completion of the full game.
+                     </p>
+                    </div>
+                    <!-- OPTIONAL MEDIA: uncomment after uploading the actual file.
+                    <figure class="media">
+                        <img
+                            src="assets/madcus-overview.jpg"
+                            alt="Madcus Show — Project overview"
+                            loading="lazy"
+                        >
+                        <figcaption>Madcus Show — Project overview.</figcaption>
+                    </figure>
+                    -->
+                    <!-- OPTIONAL MP4: uncomment after uploading the video.
+                    <figure class="project-video">
+                        <div class="video-frame">
+                            <video controls preload="metadata" playsinline>
+                                <source src="assets/videos/madcus-demo.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        <figcaption>Madcus Show — gameplay demonstration.</figcaption>
+                    </figure>
+                    -->
+                </section>
+
+                <!-- 02 / RESPONSIBILITIES -->
+                <section id="ownership">
+                    <p class="eyebrow">02 / Responsibilities</p>
+                    <h2>Technical and level design ownership</h2>
+                    <p>
+                     Unlike a project in which programming is distributed among several developers, Madcus Show gave me responsibility for the entire demo's gameplay implementation. I also designed its levels, connecting the playable spaces to the intended gameplay progression.
+                    </p>
+                    <div class="responsibility-grid">
+                     <div class="node">
+                      <strong>
+                       My contribution
+                      </strong>
+                      <small>
+                       All demo programming
+                       <br/>
+                       All demo level design
+                      </small>
+                     </div>
+                     <div class="node">
+                      <strong>
+                       Three collaborators
+                      </strong>
+                      <small>
+                       3D modelling support
+                      </small>
+                     </div>
+                    </div>
+                    <figure class="diagram tree-diagram">
+                     <h3 class="tree-title">
+                      Project contribution model
+                     </h3>
+                     <div class="node">
+                      <strong>
+                       Playable demo
+                      </strong>
+                      <small>
+                       Combined project output
+                      </small>
+                     </div>
+                     <svg aria-hidden="true" class="tree-connector" preserveAspectRatio="none" viewBox="0 0 300 36">
+                      <path d="M150 0 V15 H75 V36 M150 15 H225 V36">
+                      </path>
+                     </svg>
+                     <div class="responsibility-grid">
+                      <div class="node">
+                       <strong>
+                        Programming &amp; Level Design
+                       </strong>
+                       <small>
+                        My responsibility
+                       </small>
+                      </div>
+                      <div class="node">
+                       <strong>
+                        3D Models
+                       </strong>
+                       <small>
+                        Three collaborators
+                       </small>
+                      </div>
+                     </div>
+                     <figcaption>
+                      Division of responsibilities during the development of the demo.
+                     </figcaption>
+                    </figure>
+                </section>
+
+                <!-- 03 / GAMEPLAY PROGRAMMING -->
+                <section id="programming">
+                    <p class="eyebrow">03 / Gameplay programming</p>
+                    <h2>Blueprint-based gameplay implementation</h2>
+                    <p>
+                     I implemented the demo's gameplay logic entirely in Unreal Engine Blueprints. The programming work connected player actions, interactive elements and progression within the designed environments.
+                    </p>
+                    <p>
+                     The game is built around exploration, puzzle solving and survival through escape. These mechanics need to work together within a consistent playable experience, rather than as isolated prototypes.
+                    </p>
+                    <figure class="diagram pipeline">
+                     <h3>
+                      Gameplay integration
+                     </h3>
+                     <div class="node">
+                      <strong>
+                       Player actions
+                      </strong>
+                      <small>
+                       Explore, interact and escape
+                      </small>
+                     </div>
+                     <div aria-hidden="true" class="diagram-arrow">
+                      ↓
+                     </div>
+                     <div class="node">
+                      <strong>
+                       Blueprint gameplay logic
+                      </strong>
+                      <small>
+                       Processes gameplay interactions
+                      </small>
+                     </div>
+                     <div aria-hidden="true" class="diagram-arrow">
+                      ↓
+                     </div>
+                     <div class="node">
+                      <strong>
+                       Game response
+                      </strong>
+                      <small>
+                       Environmental feedback and progression
+                      </small>
+                     </div>
+                     <figcaption>
+                      Conceptual view of gameplay responsibilities, not a reconstruction of the original Blueprint classes.
+                     </figcaption>
+                    </figure>
+                    <!-- OPTIONAL MEDIA: uncomment after uploading the actual file.
+                    <figure class="media">
+                        <img
+                            src="assets/madcus-programming.jpg"
+                            alt="Madcus Show — Gameplay programming"
+                            loading="lazy"
+                        >
+                        <figcaption>Madcus Show — Gameplay programming.</figcaption>
+                    </figure>
+                    -->
+                </section>
+
+                <!-- 04 / ENEMY AI -->
+                <section id="ai">
+                    <p class="eyebrow">04 / Enemy AI</p>
+                    <h2>Behavior Tree-driven enemy AI</h2>
+                    <p>
+                        I implemented enemy behavior using Unreal Engine Behavior Trees. The encounter design focuses on escaping the enemy rather than hiding in a dedicated hiding system.
+                    </p>
+                    <p>
+                        The Behavior Tree provides a structured way to organize enemy behavior separately from the player-facing gameplay interactions. The level design and enemy threat work together to create escape sequences.
+                    </p>
+                    <figure class="diagram pipeline">
+                        <h3>Enemy encounter — conceptual flow</h3>
+                        <div class="node">
+                            <strong>Enemy Behavior Tree</strong>
+                            <small>Controls enemy behavior</small>
+                        </div>
+                        <div class="diagram-arrow" aria-hidden="true">↓</div>
+                        <div class="node">
+                            <strong>Enemy encounter</strong>
+                            <small>Threat to the player</small>
+                        </div>
+                        <div class="diagram-arrow" aria-hidden="true">↓</div>
+                        <div class="node">
+                            <strong>Player escape</strong>
+                            <small>Navigate the playable environment</small>
+                        </div>
+                        <figcaption>Conceptual relationship between AI and escape gameplay; not the original Behavior Tree graph.</figcaption>
+                    </figure>
+                    <!-- OPTIONAL MEDIA: uncomment after uploading your actual file.
+                    <figure class="media">
+                        <img
+                            src="assets/madcus-ai.jpg"
+                            alt="Enemy AI and escape gameplay."
+                            loading="lazy"
+                        >
+                        <figcaption>Enemy AI and escape gameplay.</figcaption>
+                    </figure>
+                    <figure class="project-video">
+                        <div class="video-frame">
+                            <video controls preload="metadata" playsinline>
+                                <source src="assets/videos/madcus-ai.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        <figcaption>Enemy AI and escape gameplay.</figcaption>
+                    </figure>
+                    -->
+                </section>
+
+                <!-- 05 / DAY/NIGHT PUZZLE -->
+                <section id="lighting">
+                    <p class="eyebrow">05 / Day/night puzzle</p>
+                    <h2>Environmental state and keypad puzzle</h2>
+                    <p>
+                        I programmed a room in which interacting with a button switches the environment between day and night. In the night state, numbers become visible on the walls. These numbers form the combination required by a keypad.
+                    </p>
+                    <p>
+                        The puzzle connects a player-triggered environmental state change with information discovery and code entry. It uses the room itself as a source of gameplay information rather than presenting the solution directly in the interface.
+                    </p>
+                    <figure class="diagram pipeline">
+                        <h3>Day/night puzzle logic</h3>
+                        <div class="node">
+                            <strong>Interact with button</strong>
+                            <small>Switch environmental state</small>
+                        </div>
+                        <div class="diagram-arrow" aria-hidden="true">↓</div>
+                        <div class="node">
+                            <strong>Night state</strong>
+                            <small>Numbers become visible on walls</small>
+                        </div>
+                        <div class="diagram-arrow" aria-hidden="true">↓</div>
+                        <div class="node">
+                            <strong>Read combination</strong>
+                            <small>Discover the keypad code</small>
+                        </div>
+                        <div class="diagram-arrow" aria-hidden="true">↓</div>
+                        <div class="node">
+                            <strong>Enter code</strong>
+                            <small>Use the keypad</small>
+                        </div>
+                        <figcaption>Simplified puzzle sequence based on the implemented mechanic.</figcaption>
+                    </figure>
+                    <!-- OPTIONAL MEDIA: uncomment after uploading your actual file.
+                    <figure class="media">
+                        <img
+                            src="assets/madcus-day-night.jpg"
+                            alt="Day/night room and keypad puzzle."
+                            loading="lazy"
+                        >
+                        <figcaption>Day/night room and keypad puzzle.</figcaption>
+                    </figure>
+                    <figure class="project-video">
+                        <div class="video-frame">
+                            <video controls preload="metadata" playsinline>
+                                <source src="assets/videos/madcus-day-night.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        <figcaption>Day/night room and keypad puzzle.</figcaption>
+                    </figure>
+                    -->
+                </section>
+
+                <!-- 06 / PIPE ROTATION PUZZLE -->
+                <section id="pipes">
+                    <p class="eyebrow">06 / Pipe rotation puzzle</p>
+                    <h2>Item-gated contextual interactions</h2>
+                    <p>
+                        I implemented a pipe rotation puzzle in which the player must first collect a wrench. Simple Boolean state variables control whether the player can perform the interaction. With the wrench collected, Q and E allow the player to rotate the pipes in opposite directions.
+                    </p>
+                    <p>
+                        The demo contains collectible objects but does not implement a general inventory system. This keeps the interaction model focused on the required item and its associated puzzle.
+                    </p>
+                    <figure class="diagram tree-diagram">
+                        <h3 class="tree-title">Wrench-gated pipe interaction</h3>
+                        <div class="node">
+                            <strong>Check wrench possession</strong>
+                            <small>Boolean condition</small>
+                        </div>
+                        <svg class="tree-connector" viewBox="0 0 300 36" preserveAspectRatio="none" aria-hidden="true">
+                            <path d="M150 0 V15 H75 V36 M150 15 H225 V36" />
+                        </svg>
+                        <div class="responsibility-grid">
+                            <div class="node">
+                                <strong>False</strong>
+                                <small>Rotation unavailable</small>
+                            </div>
+                            <div class="node">
+                                <strong>True</strong>
+                                <small>Q / E — rotate in opposite directions</small>
+                            </div>
+                        </div>
+                        <figcaption>Conceptual representation of the Boolean-gated interaction.</figcaption>
+                    </figure>
+                    <!-- OPTIONAL MEDIA: uncomment after uploading your actual file.
+                    <figure class="media">
+                        <img
+                            src="assets/madcus-pipes.jpg"
+                            alt="Wrench collection and pipe rotation puzzle."
+                            loading="lazy"
+                        >
+                        <figcaption>Wrench collection and pipe rotation puzzle.</figcaption>
+                    </figure>
+                    <figure class="project-video">
+                        <div class="video-frame">
+                            <video controls preload="metadata" playsinline>
+                                <source src="assets/videos/madcus-pipes.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        <figcaption>Wrench collection and pipe rotation puzzle.</figcaption>
+                    </figure>
+                    -->
+                </section>
+
+                <!-- 07 / DEATH AND RESPAWNING -->
+                <section id="respawn">
+                    <p class="eyebrow">07 / Death and respawning</p>
+                    <h2>Handling player death and reappearance</h2>
+                    <p>
+                        One of the most challenging technical aspects of the demo was implementing player reappearance after death. This required connecting the failure condition to a return to playable gameplay.
+                    </p>
+                    <p>
+                        Respawning raises important questions about the player state, puzzle progression and enemy behavior after death. These are useful considerations when designing and testing a restart flow.
+                    </p>
+                    <figure class="diagram pipeline">
+                        <h3>Death and respawn flow</h3>
+                        <div class="node">
+                            <strong>Player death</strong>
+                            <small>Failure condition</small>
+                        </div>
+                        <div class="diagram-arrow" aria-hidden="true">↓</div>
+                        <div class="node">
+                            <strong>Respawn logic</strong>
+                            <small>Handle player reappearance</small>
+                        </div>
+                        <div class="diagram-arrow" aria-hidden="true">↓</div>
+                        <div class="node">
+                            <strong>Return to gameplay</strong>
+                            <small>Resume the playable experience</small>
+                        </div>
+                        <figcaption>High-level representation of the respawn mechanic; exact reset rules are not shown.</figcaption>
+                    </figure>
+                    <!-- OPTIONAL MEDIA: uncomment after uploading your actual file.
+                    <figure class="media">
+                        <img
+                            src="assets/madcus-respawn.jpg"
+                            alt="Player death and respawn demonstration."
+                            loading="lazy"
+                        >
+                        <figcaption>Player death and respawn demonstration.</figcaption>
+                    </figure>
+                    <figure class="project-video">
+                        <div class="video-frame">
+                            <video controls preload="metadata" playsinline>
+                                <source src="assets/videos/madcus-respawn.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        <figcaption>Player death and respawn demonstration.</figcaption>
+                    </figure>
+                    -->
+                </section>
+
+                <!-- 08 / LEVEL DESIGN -->
+                <section id="levels">
+                    <p class="eyebrow">08 / Level design</p>
+                    <h2>Designing the complete playable environment</h2>
+                    <p>
+                     I was responsible for the entire level design of the demo, including the arrangement of playable spaces and the relationship between the environment and gameplay. In a horror and puzzle game, the level is not simply a visual backdrop: it provides the context for exploration, threats and objectives.
+                    </p>
+                    <div class="responsibility-grid">
+                     <div class="node">
+                      <strong>
+                       Exploration
+                      </strong>
+                      <small>
+                       Space, routes and discovery
+                      </small>
+                     </div>
+                     <div class="node">
+                      <strong>
+                       Puzzle progression
+                      </strong>
+                      <small>
+                       Objectives and player interactions
+                      </small>
+                     </div>
+                     <div class="node">
+                      <strong>
+                       Survival
+                      </strong>
+                      <small>
+                       Threats and escape routes
+                      </small>
+                     </div>
+                     <div class="node">
+                      <strong>
+                       Atmosphere
+                      </strong>
+                      <small>
+                       Spatial context for horror gameplay
+                      </small>
+                     </div>
+                    </div>
+                    <p>
+                     The demo follows a linear progression through its playable spaces and puzzles. Having ownership of both level design and programming allowed me to approach the playable environment and its gameplay requirements as parts of the same development task.
+                    </p>
+                    <figure class="diagram pipeline">
+                     <h3>
+                      Level design and programming relationship
+                     </h3>
+                     <div class="node">
+                      <strong>
+                       Playable spaces
+                      </strong>
+                      <small>
+                       Level layout
+                      </small>
+                     </div>
+                     <div aria-hidden="true" class="diagram-arrow">
+                      ↓
+                     </div>
+                     <div class="node">
+                      <strong>
+                       Gameplay opportunities
+                      </strong>
+                      <small>
+                       Exploration, puzzles and escape
+                      </small>
+                     </div>
+                     <div aria-hidden="true" class="diagram-arrow">
+                      ↓
+                     </div>
+                     <div class="node">
+                      <strong>
+                       Integrated playable demo
+                      </strong>
+                      <small>
+                       Level design + Blueprint logic
+                      </small>
+                     </div>
+                     <figcaption>
+                      Conceptual relationship between level design and gameplay, not the actual map or production sequence.
+                     </figcaption>
+                    </figure>
+                    <!-- OPTIONAL MEDIA: uncomment after uploading the actual file.
+                    <figure class="media">
+                        <img
+                            src="assets/madcus-levels.jpg"
+                            alt="Madcus Show — Level design"
+                            loading="lazy"
+                        >
+                        <figcaption>Madcus Show — Level design.</figcaption>
+                    </figure>
+                    -->
+                </section>
+
+                <!-- 09 / COLLABORATION -->
+                <section id="collaboration">
+                    <p class="eyebrow">09 / Collaboration</p>
+                    <h2>Combining programming with art contributions</h2>
+                    <p>
+                     Three collaborators helped with 3D modelling while I handled the demo's programming and level design. This separation of responsibilities gave the project a collaborative art contribution while keeping gameplay implementation under my ownership.
+                    </p>
+                    <p>
+                     The resulting demo represents a shared creative effort, with my personal contribution focused on building the playable levels and programming their functionality. I distinguish these responsibilities from the models created by the other contributors.
+                    </p>
+                </section>
+
+                <!-- 10 / DELIVERY -->
+                <section id="delivery">
+                    <p class="eyebrow">10 / Delivery</p>
+                    <h2>Public Steam demo</h2>
+                    <p>
+                     The demo was developed over three months. Publishing the demo made the project accessible beyond the development environment. The Steam listing identifies DuckLoopStudios as developer and publisher, and the demo has its own Steam application record.
+                    </p>
+                    <div class="responsibility-grid">
+                     <div class="node">
+                      <strong>
+                       18 August 2023
+                      </strong>
+                      <small>
+                       Demo release date
+                      </small>
+                     </div>
+                     <div class="node">
+                      <strong>
+                       Windows
+                      </strong>
+                      <small>
+                       Demo platform
+                      </small>
+                     </div>
+                    </div>
+                    <p>
+                     <a class="button primary" href="https://store.steampowered.com/app/2376380/Madcus_Show/" rel="noopener noreferrer" target="_blank">
+                      View Steam page ↗
+                     </a>
+                    </p>
+                    <p class="diagram-note">
+                     Release information:
+                     <a href="https://steamdb.info/app/2556760/info/" rel="noopener noreferrer" target="_blank">
+                      SteamDB demo record
+                     </a>
+                     .
+                    </p>
+                </section>
+
+                <!-- 11 / TECHNICAL TAKEAWAYS -->
+                <section id="reflection">
+                    <p class="eyebrow">11 / Technical takeaways</p>
+                    <h2>Early development experience</h2>
+                    <p>
+                     Madcus Show represents an early milestone in my game development experience: taking ownership of programming and level design in a collaborative project and delivering a public demo. It demonstrates my ability to connect gameplay implementation with the structure of a playable level and work alongside contributors with different responsibilities.
+                    </p>
+                    <p>
+                     The project gave me practical experience with Behavior Trees, Boolean-gated interactions, environmental puzzles and player respawning. The project also provides context for my later independent work on Just Work, where I expanded my experience into procedural generation, multiplayer systems and C++ integration.
+                    </p>
+                </section>
+
+            </article>
+        </div>
+    </main>
+    <footer class="wrap footer">
+        <span>© 2026 Santi Cortiña</span>
+        <a href="index.html#projects">Back to projects ↑</a>
+    </footer>
+</body>
+</html>
