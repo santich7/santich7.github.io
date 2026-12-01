@@ -955,3 +955,133 @@ figcaption {
         gap: 6px;
     }
 }
+
+
+/* 14 — Madcus technical diagram refinements */
+.diagram.pipeline,
+.diagram.tree-diagram {
+    padding: 16px;
+    gap: 8px;
+    border: 0;
+    justify-items: stretch;
+    min-width: 0;
+}
+
+.diagram.pipeline > .node {
+    width: 100%;
+    min-width: 0;
+    padding: 14px;
+}
+
+.diagram h3,
+.diagram .tree-title {
+    margin: 0 0 3px;
+    font-size: 15px;
+    text-align: left;
+}
+
+.diagram figcaption {
+    text-align: left;
+    line-height: 1.5;
+}
+
+.diagram-arrow {
+    font-size: 19px;
+    line-height: 1.2;
+}
+
+.room-comparison {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+}
+
+.room-state {
+    display: grid;
+    gap: 5px;
+    text-align: center;
+    min-width: 0;
+}
+
+.room-state svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.room-state small {
+    color: var(--muted);
+}
+
+.night-state small {
+    color: var(--accent);
+}
+
+.diagram-divider {
+    border-top: 1px solid var(--line);
+    margin: 7px 0;
+}
+
+.tree-diagram .decision-node {
+    background: #292217;
+    border-color: #d7a13b;
+}
+
+.wrench-icon {
+    color: #e5b879;
+    font-size: 23px;
+}
+
+.puzzle-branches {
+    margin: 0;
+    gap: 8px;
+}
+
+.branch-false { color: #e58a8a; }
+.branch-true { color: #83cfa1; }
+
+.lock-symbol {
+    width: 24px;
+    height: 24px;
+    margin: 5px auto;
+    fill: none;
+    stroke: var(--muted);
+    stroke-width: 1.6;
+}
+
+.rotation-keys {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    color: var(--accent);
+    margin: 4px 0;
+}
+
+.rotation-keys kbd {
+    padding: 4px 9px;
+    border: 1px solid #557387;
+    border-radius: 4px;
+    color: var(--text);
+    font: inherit;
+}
+
+@media (max-width: 480px) {
+    .diagram.pipeline,
+    .diagram.tree-diagram {
+        padding: 10px;
+    }
+
+    .room-comparison {
+        gap: 6px;
+    }
+
+    .rotation-keys {
+        gap: 2px;
+    }
+
+    .rotation-keys kbd {
+        padding: 3px 5px;
+    }
+}

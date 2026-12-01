@@ -313,6 +313,41 @@
                     </p>
                     <figure class="diagram pipeline">
                         <h3>Day/night puzzle logic</h3>
+                        <!-- Illustrative comparison of the two environmental states -->
+                        <div class="room-comparison">
+                            <div class="room-state">
+                                <svg viewBox="0 0 170 140" role="img" aria-label="Day state: hidden combination">
+                                    <rect width="170" height="140" rx="6" fill="#72828a" />
+                                    <path d="M0 0 L40 25 H130 L170 0 V140 L130 110 H40 L0 140Z" fill="#414b53" />
+                                    <rect x="40" y="25" width="90" height="85" fill="#b5babc" />
+                                    <path d="M40 110 L0 140 H170 L130 110Z" fill="#939ea4" />
+                                    <rect x="69" y="78" width="30" height="32" fill="#69747d" stroke="#525d64" />
+                                    <circle cx="94" cy="94" r="2" fill="#d9e3ed" />
+                                    <circle cx="85" cy="42" r="9" fill="#fff1ac" />
+                                    <rect x="23" y="76" width="10" height="15" rx="2" fill="#232b33" />
+                                    <circle cx="28" cy="81" r="3" fill="#eea151" />
+                                </svg>
+                                <strong>Day State</strong>
+                                <small>Hidden combination</small>
+                            </div>
+                            <div class="room-state night-state">
+                                <svg viewBox="0 0 170 140" role="img" aria-label="Night state: illustrative combination 4826 becomes visible">
+                                    <rect width="170" height="140" rx="6" fill="#111a24" />
+                                    <path d="M0 0 L40 25 H130 L170 0 V140 L130 110 H40 L0 140Z" fill="#172333" />
+                                    <rect x="40" y="25" width="90" height="85" fill="#223244" />
+                                    <path d="M40 110 L0 140 H170 L130 110Z" fill="#182634" />
+                                    <rect x="69" y="78" width="30" height="32" fill="#111a24" stroke="#526477" />
+                                    <circle cx="94" cy="94" r="2" fill="#d9e3ed" />
+                                    <text x="85" y="65" font-size="22" font-weight="bold" text-anchor="middle" fill="#8bd5ef">4826</text>
+                                    <rect x="23" y="76" width="10" height="15" rx="2" fill="#232b33" />
+                                    <circle cx="28" cy="81" r="3" fill="#8bd5ef" />
+                                </svg>
+                                <strong>Night State</strong>
+                                <small>Visible combination</small>
+                            </div>
+                        </div>
+                        <p class="diagram-note">Illustrative room and example code; not an original gameplay screenshot.</p>
+                        <div class="diagram-divider"></div>
                         <div class="node">
                             <strong>Interact with button</strong>
                             <small>Switch environmental state</small>
@@ -366,21 +401,29 @@
                     </p>
                     <figure class="diagram tree-diagram">
                         <h3 class="tree-title">Wrench-gated pipe interaction</h3>
-                        <div class="node">
+                        <div class="node decision-node">
+                            <span class="wrench-icon" aria-hidden="true">⚒</span>
                             <strong>Check wrench possession</strong>
                             <small>Boolean condition</small>
                         </div>
                         <svg class="tree-connector" viewBox="0 0 300 36" preserveAspectRatio="none" aria-hidden="true">
                             <path d="M150 0 V15 H75 V36 M150 15 H225 V36" />
                         </svg>
-                        <div class="responsibility-grid">
+                        <div class="responsibility-grid puzzle-branches">
                             <div class="node">
-                                <strong>False</strong>
+                                <strong class="branch-false">False</strong>
+                                <svg class="lock-symbol" viewBox="0 0 24 24" aria-hidden="true">
+                                    <rect x="5" y="10" width="14" height="11" rx="2" />
+                                    <path d="M8 10 V7 A4 4 0 0 1 16 7 V10" />
+                                </svg>
                                 <small>Rotation unavailable</small>
                             </div>
                             <div class="node">
-                                <strong>True</strong>
-                                <small>Q / E — rotate in opposite directions</small>
+                                <strong class="branch-true">True</strong>
+                                <div class="rotation-keys">
+                                    <kbd>Q</kbd><span aria-hidden="true">↶　↷</span><kbd>E</kbd>
+                                </div>
+                                <small>Pipe rotation enabled</small>
                             </div>
                         </div>
                         <figcaption>Conceptual representation of the Boolean-gated interaction.</figcaption>
