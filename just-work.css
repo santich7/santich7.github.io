@@ -470,22 +470,11 @@ figcaption {
     margin: 24px 0;
 }
 
-.media2 {
-    margin: 24px 0;
-}
-
 .media img,
 .media video,
 .media iframe {
     display: block;
     width: 100%;
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-}
-
-.media2 img {
-    display: block;
-    width: 75%;
     border: 1px solid var(--line);
     border-radius: var(--radius);
 }
