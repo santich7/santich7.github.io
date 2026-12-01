@@ -1,1 +1,207 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Native Windows API Integration | Santi Cortiña</title><link rel="stylesheet" href="style.css"></head><body><header><nav class="wrap"><a class="logo" href="index.html">SC<span>.</span></a><a class="textlink" href="index.html#projects">← All projects</a></nav></header><main class="wrap detail"><p class="eyebrow">C++ / WIN32 API / UNREAL ENGINE</p><h1>Native Windows API Integration</h1><p class="intro">An experiment in connecting gameplay events to native Windows desktop interactions. I wrote the C++ functionality and used an existing third-party Unreal plugin to execute it.</p><h2>Integration architecture</h2><div class="note">Gameplay event → Plugin execution node → Custom C++ code → Win32 API</div><h2>Native functionality</h2><ul><li><code>MessageBox</code> and <code>CreateWindow</code> for custom messages and windows.</li><li><code>ShowWindow</code> for window minimization and restoration.</li><li><code>ShellExecute</code> for launching a browser.</li><li><code>SendInput</code> and <code>keybd_event</code> for simulated keyboard input.</li></ul><h2>My contribution</h2><p>I authored the native C++ code, not the plugin. This integration is Windows-specific.</p></main><footer class="wrap"><span>© 2026 Santi Cortiña</span><a href="index.html">Home ↑</a></footer></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Native Windows API integration — C++ technical prototype by Santi Cortiña.">
+    <title>Native Windows API Integration | Santi Cortiña</title>
+    <link rel="stylesheet" href="win32.css">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <nav class="wrap navigation" aria-label="Main navigation">
+            <a class="logo" href="index.html">SC<span>.</span></a>
+            <a class="back-link" href="index.html#projects">← All projects</a>
+        </nav>
+    </header>
+
+    <main id="main" class="wrap">
+        <!-- PROJECT HEADER -->
+        <section class="hero prototype-hero">
+            <p class="eyebrow">Technical prototype / Native C++ programming</p>
+            <h1>Native Windows API Integration<span>.</span></h1>
+            <p class="subtitle">Operating System Interactions &amp; Native C++ Integration</p>
+            <p class="intro">An Unreal Engine prototype exploring fourth-wall-breaking interactions through custom C++ code and the Win32 API.</p>
+            <div class="tags">
+                <span>C++</span>
+                <span>Win32 API</span>
+                <span>Unreal Engine</span>
+                <span>Native integration</span>
+            </div>
+            <div class="actions">
+                <a class="button primary" href="#demo">Watch demonstration ↓</a>
+                <a class="button" href="#architecture">Technical breakdown ↓</a>
+            </div>
+            <!-- Replace this cover with a real project screenshot if desired. -->
+            <div class="project-cover">
+                <p>NATIVE C++ / WIN32</p>
+                <strong style="font-size: clamp(32px, 6vw, 68px);">Beyond the Game<span>.</span></strong>
+                <p>WINDOWS API INTEGRATION</p>
+            </div>
+            <dl class="metadata">
+                <div><dt>Engine</dt><dd>Unreal Engine</dd></div>
+                <div><dt>Language</dt><dd>C++</dd></div>
+                <div><dt>Native API</dt><dd>Win32</dd></div>
+                <div><dt>Platform</dt><dd>Windows</dd></div>
+                <div><dt>Project type</dt><dd>Technical prototype</dd></div>
+                <div><dt>Integration</dt><dd>Third-party plugin</dd></div>
+            </dl>
+        </section>
+
+        <div class="case-layout">
+            <aside class="sidebar">
+                <nav aria-label="Case study contents">
+                    <p class="eyebrow">Contents</p>
+                    <a href="#overview">01 / Project overview</a>
+                    <a href="#demo">02 / Demonstration</a>
+                    <a href="#architecture">03 / Technical architecture</a>
+                    <a href="#win32">04 / Windows API functionality</a>
+                    <a href="#ownership">05 / My contribution</a>
+                    <a href="#reflection">06 / Technical considerations</a>
+                </nav>
+            </aside>
+
+            <article class="case-study">
+                <!-- 01 / PROJECT OVERVIEW -->
+                <section id="overview">
+                    <p class="eyebrow">01 / Project overview</p>
+                    <h2>Extending gameplay beyond the game window</h2>
+                    <p>I developed a prototype that explores how a game can interact with the Windows desktop as part of a fourth-wall-breaking experience. The goal was to trigger operating system actions from Unreal Engine rather than limiting interactions to the game world.</p>
+                    <p>I wrote custom C++ source files using the Windows API and connected their execution to Unreal Engine through a node provided by an existing third-party plugin.</p>
+                </section>
+
+                <!-- 02 / DEMONSTRATION -->
+                <section id="demo">
+                    <p class="eyebrow">02 / Demonstration</p>
+                    <h2>Native C++ functionality in action</h2>
+                    <p>The original recording shows the source code editor, external application interactions, text appearing automatically, browser activity and a native dialog.</p>
+                    <figure class="project-video">
+                        <div class="video-frame">
+                            <video controls preload="metadata" playsinline>
+                                <source
+                                    src="assets/videos/win32-demo.mp4"
+                                    type="video/mp4"
+                                >
+                                Your browser does not support HTML5 video.
+                            </video>
+                        </div>
+                        <figcaption>Original prototype recording demonstrating native Windows interactions.</figcaption>
+                    </figure>
+                </section>
+
+                <!-- 03 / TECHNICAL ARCHITECTURE -->
+                <section id="architecture">
+                    <p class="eyebrow">03 / Technical architecture</p>
+                    <h2>Connecting Unreal Engine to native code</h2>
+                    <p>The existing plugin provided the execution bridge. My C++ files contained the instructions responsible for the Windows interactions. This separated the gameplay trigger from the platform-specific implementation.</p>
+                    <figure class="diagram tree-diagram prototype-diagram">
+                        <div class="tree-title">Native code execution architecture</div>
+                        <div class="node">
+                            <strong>Unreal Engine</strong>
+                            <small>Gameplay event / Blueprint</small>
+                        </div>
+                        <div class="tree-arrow" aria-hidden="true">↓</div>
+                        <div class="node">
+                            <strong>Third-party Plugin</strong>
+                            <small>Existing execution bridge</small>
+                        </div>
+                        <div class="tree-arrow" aria-hidden="true">↓</div>
+                        <div class="node own-code">
+                            <strong>Custom C++ Implementation</strong>
+                            <small>My own native source files</small>
+                        </div>
+                        <div class="tree-arrow" aria-hidden="true">↓</div>
+                        <div class="node">
+                            <strong>Windows API (Win32)</strong>
+                            <small>Operating system functionality</small>
+                        </div>
+                        <svg class="tree-connector" viewBox="0 0 320 36" preserveAspectRatio="none" aria-hidden="true">
+                            <path d="M160 0 V15 H40 V36 M120 15 V36 M200 15 V36 M160 15 H280 V36" />
+                        </svg>
+                        <div class="native-branches">
+                            <div class="node">
+                                <strong>Dialogs</strong>
+                                <small>Native windows</small>
+                            </div>
+                            <div class="node">
+                                <strong>Browser</strong>
+                                <small>Launch</small>
+                            </div>
+                            <div class="node">
+                                <strong>Keyboard</strong>
+                                <small>Input</small>
+                            </div>
+                            <div class="node">
+                                <strong>Desktop</strong>
+                                <small>Window state</small>
+                            </div>
+                        </div>
+                        <figcaption>Conceptual architecture based on the prototype implementation. The execution plugin is an external dependency, not a component I developed.</figcaption>
+                    </figure>
+                </section>
+
+                <!-- 04 / WINDOWS API FUNCTIONALITY -->
+                <section id="win32">
+                    <p class="eyebrow">04 / Windows API functionality</p>
+                    <h2>Native operating system interactions</h2>
+                    <div class="api-grid">
+                        <div class="api-card">
+                            <h3>Native dialogs and windows</h3>
+                            <p><code>MessageBox()</code> · <code>CreateWindow()</code></p>
+                            <p>Display custom messages and create Windows UI elements outside the game viewport.</p>
+                        </div>
+                        <div class="api-card">
+                            <h3>Window management</h3>
+                            <p><code>ShowWindow()</code></p>
+                            <p>Control the visibility and state of application windows, including minimizing and restoring them.</p>
+                        </div>
+                        <div class="api-card">
+                            <h3>External applications</h3>
+                            <p><code>ShellExecute()</code></p>
+                            <p>Launch external applications or open browser destinations.</p>
+                        </div>
+                        <div class="api-card">
+                            <h3>Keyboard interaction</h3>
+                            <p><code>SendInput()</code> · <code>keybd_event()</code></p>
+                            <p>Simulate keyboard events to support scripted text interactions. SendInput is the modern alternative to keybd_event.</p>
+                        </div>
+                    </div>
+                    <!-- Optional: insert a screenshot of your original C++ source here. -->
+                    <!--
+                    <figure class="media">
+                        <img src="assets/win32-code.jpg" alt="Original C++ source code" loading="lazy">
+                        <figcaption>Original Win32 API implementation.</figcaption>
+                    </figure>
+                    -->
+                </section>
+
+                <!-- 05 / MY CONTRIBUTION -->
+                <section id="ownership">
+                    <p class="eyebrow">05 / My contribution</p>
+                    <h2>Implementation and technical ownership</h2>
+                    <ul class="feature-list">
+                        <li>Wrote the native C++ instructions for the operating system interactions.</li>
+                        <li>Used Win32 functions to implement window, application and keyboard actions.</li>
+                        <li>Connected the C++ execution to Unreal Engine gameplay using an existing plugin node.</li>
+                        <li>Created a prototype demonstrating how native desktop actions can support gameplay presentation.</li>
+                    </ul>
+                </section>
+
+                <!-- 06 / TECHNICAL CONSIDERATIONS -->
+                <section id="reflection">
+                    <p class="eyebrow">06 / Technical considerations</p>
+                    <h2>Platform boundaries and possible improvements</h2>
+                    <p>This prototype is Windows-specific. A production-ready implementation would need explicit player consent, predictable control over external actions, error handling, and careful management of window focus. Porting the concept to another platform would require a separate native implementation.</p>
+                    <p>The project gave me practical experience connecting game logic to operating system APIs and separating my own native code from an external integration dependency.</p>
+                </section>
+            </article>
+        </div>
+    </main>
+
+    <footer class="wrap footer">
+        <span>© 2026 Santi Cortiña</span>
+        <a href="index.html#projects">Back to projects ↑</a>
+    </footer>
+</body>
+</html>
