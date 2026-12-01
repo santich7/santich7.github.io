@@ -470,6 +470,10 @@ figcaption {
     margin: 24px 0;
 }
 
+.media2 {
+    margin: 24px 0;
+}
+
 .media img,
 .media video,
 .media iframe {
@@ -481,7 +485,7 @@ figcaption {
 
 .media2 img {
     display: block;
-    width: 50%;
+    width: 75%;
     border: 1px solid var(--line);
     border-radius: var(--radius);
 }
