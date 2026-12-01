@@ -479,6 +479,13 @@ figcaption {
     border-radius: var(--radius);
 }
 
+.media2 img {
+    display: block;
+    width: 50%;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+}
+
 .media iframe,
 .media video {
     aspect-ratio: 16 / 9;
