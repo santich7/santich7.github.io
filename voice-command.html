@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Voice Command System — technical prototype by Santi Cortiña.">
+    <title>Voice Command System | Santi Cortiña</title>
+    <link rel="stylesheet" href="prototypes.css">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <nav class="wrap navigation" aria-label="Main navigation">
+            <a class="logo" href="index.html">SC<span>.</span></a>
+            <a class="back-link" href="index.html#projects">← All projects</a>
+        </nav>
+    </header>
+    <main id="main" class="wrap">
+        <!-- PROJECT HEADER -->
+        <section class="hero prototype-hero">
+            <p class="eyebrow">Technical prototype / Game programming</p>
+            <h1>Voice Command System<span>.</span></h1>
+            <p class="subtitle">Speech Recognition &amp; Voice-Driven Interactions</p>
+            <p class="intro">An Unreal Engine prototype that connects spoken instructions to environmental lighting actions.</p>
+            <div class="tags">
+                <span>Unreal Engine</span>
+                <span>Blueprints</span>
+                <span>C++</span>
+                <span>Speech recognition</span>
+            </div>
+            <div class="actions">
+                <a class="button primary" href="#overview">Technical breakdown ↓</a>
+            </div>
+            <!-- Optional cover: add your screenshot inside project-cover. -->
+            <div class="project-cover">
+                <p>TECHNICAL PROTOTYPE</p>
+                <strong style="font-size: clamp(34px, 6vw, 72px);">Voice Command System<span>.</span></strong>
+                <p>UNREAL ENGINE</p>
+            </div>
+            <dl class="metadata">
+                <div>
+                    <dt>Engine</dt>
+                    <dd>Unreal Engine</dd>
+                </div>
+                <div>
+                    <dt>Technologies</dt>
+                    <dd>Blueprints / C++</dd>
+                </div>
+                <div>
+                    <dt>Project type</dt>
+                    <dd>Technical prototype</dd>
+                </div>
+                <div>
+                    <dt>Input</dt>
+                    <dd>Microphone</dd>
+                </div>
+                <div>
+                    <dt>Integration</dt>
+                    <dd>Third-party plugin</dd>
+                </div>
+                <div>
+                    <dt>Output</dt>
+                    <dd>Lighting actions</dd>
+                </div>
+            </dl>
+        </section>
+        <div class="case-layout">
+            <aside class="sidebar">
+                <nav aria-label="Case study contents">
+                    <p class="eyebrow">Contents</p>
+                    <a href="#overview">01 / Project overview</a>
+                    <a href="#integration">02 / Speech recognition integration</a>
+                    <a href="#demo">03 / Interactive concept</a>
+                    <a href="#reflection">04 / Technical takeaways</a>
+                </nav>
+            </aside>
+            <article class="case-study">
+                <!-- 01 / PROJECT OVERVIEW -->
+                <section id="overview">
+                    <p class="eyebrow">01 / Project overview</p>
+                    <h2>Project overview</h2>
+                    <p>I developed this prototype to explore voice-controlled interactions in Unreal Engine. Using an existing speech recognition plugin, spoken instructions can change the color of lights or turn them off.</p>
+                    <!-- OPTIONAL MEDIA: uncomment after uploading your files.
+                    <figure class="media">
+                        <img
+                            src="assets/voice-command-demo.jpg"
+                            alt="Original Unreal Engine voice command demonstration."
+                            loading="lazy"
+                        >
+                        <figcaption>Original Unreal Engine voice command demonstration.</figcaption>
+                    </figure>
+                    <figure class="project-video">
+                        <div class="video-frame">
+                            <iframe
+                                src="https://www.youtube.com/embed/VIDEO_ID"
+                                title="Original Unreal Engine voice command demonstration."
+                                loading="lazy"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                referrerpolicy="strict-origin-when-cross-origin"
+                                allowfullscreen
+                            ></iframe>
+                        </div>
+                        <figcaption>Original Unreal Engine voice command demonstration.</figcaption>
+                    </figure>
+                    -->
+
+                </section>
+
+                <!-- 02 / SPEECH RECOGNITION INTEGRATION -->
+                <section id="integration">
+                    <p class="eyebrow">02 / Speech recognition integration</p>
+                    <h2>Speech recognition integration</h2>
+                    <p>The prototype uses a third-party speech recognition plugin that includes a text-based vocabulary of recognizable words. The recognized speech is connected to gameplay actions within Unreal Engine.</p>
+                    <p>Blueprints and C++ were used in the project. The recognition engine and vocabulary were provided by the plugin; my contribution was integrating voice input with environmental interactions.</p>
+                    <figure class="diagram prototype-diagram tree-diagram">
+                        <h3>Voice command processing architecture</h3>
+                        <div class="node ">
+                            <strong>Microphone input</strong>
+                            <small>Spoken commands</small>
+                        </div>
+                        <div class="arrow" aria-hidden="true">↓</div>
+                        <div class="branches">
+                        <div class="node ">
+                            <strong>Speech recognition</strong>
+                            <small>Third-party plugin</small>
+                        </div>
+                        <div class="node ">
+                            <strong>Vocabulary (.txt)</strong>
+                            <small>Recognizable words</small>
+                        </div>
+                        </div>
+                        <svg class="tree-connector" viewBox="0 0 300 36" preserveAspectRatio="none" aria-hidden="true">
+                            <path d="M75 0 V15 H150 V36 M225 0 V15 H150"/>
+                        </svg>
+                        <div class="node ">
+                            <strong>Recognized speech</strong>
+                            <small>Command interpretation</small>
+                        </div>
+                        <div class="arrow" aria-hidden="true">↓</div>
+                        <div class="node ">
+                            <strong>Gameplay logic</strong>
+                            <small>Unreal Engine</small>
+                        </div>
+                        <svg class="tree-connector" viewBox="0 0 300 36" preserveAspectRatio="none" aria-hidden="true">
+                            <path d="M150 0 V36 M50 36 V15 H250 V36"/>
+                        </svg>
+                        <div class="tree-children">
+                        <div class="node ">
+                            <strong>Red light</strong>
+                            <small>Change color</small>
+                        </div>
+                        <div class="node ">
+                            <strong>Blue light</strong>
+                            <small>Change color</small>
+                        </div>
+                        <div class="node ">
+                            <strong>Turn off</strong>
+                            <small>Disable light</small>
+                        </div>
+                        </div>
+                        <figcaption>Conceptual architecture: the plugin handles recognition; gameplay logic connects recognized speech to lighting actions. The vocabulary belongs to the plugin.</figcaption>
+                    </figure>
+                    <!-- OPTIONAL MEDIA: uncomment after uploading your files.
+                    <figure class="media">
+                        <img
+                            src="assets/voice-command-blueprint.jpg"
+                            alt="Original voice command integration in Unreal Engine."
+                            loading="lazy"
+                        >
+                        <figcaption>Original voice command integration in Unreal Engine.</figcaption>
+                    </figure>
+                    <figure class="project-video">
+                        <div class="video-frame">
+                            <iframe
+                                src="https://www.youtube.com/embed/VIDEO_ID"
+                                title="Original voice command integration in Unreal Engine."
+                                loading="lazy"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                referrerpolicy="strict-origin-when-cross-origin"
+                                allowfullscreen
+                            ></iframe>
+                        </div>
+                        <figcaption>Original voice command integration in Unreal Engine.</figcaption>
+                    </figure>
+                    -->
+
+                </section>
+
+                <!-- 03 / INTERACTIVE CONCEPT -->
+                <section id="demo">
+                    <p class="eyebrow">03 / Interactive concept</p>
+                    <h2>Interactive concept</h2>
+                    <p>The following web illustration demonstrates the lighting responses. It simulates the commands with buttons so that visitors can explore the behavior without granting microphone permissions.</p>
+                    <figure class="diagram prototype-diagram prototype-demo">
+                        <h3>Voice command — interactive concept</h3>
+                        <svg viewBox="0 0 340 200" role="img" aria-label="Interactive illustration of a light changing color" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <radialGradient id="light-glow">
+                                    <stop id="glow-start" offset="0%" stop-color="#568cef" stop-opacity=".65"/>
+                                    <stop id="glow-end" offset="100%" stop-color="#568cef" stop-opacity="0"/>
+                                </radialGradient>
+                            </defs>
+                            <rect width="340" height="200" rx="8" fill="#0c1016"/>
+                            <path d="M0 168 L170 126 L340 168 V200 H0Z" fill="#19212b"/>
+                            <ellipse cx="170" cy="151" rx="132" ry="49" fill="url(#light-glow)"/>
+                            <path d="M170 0 V35" stroke="#505967" stroke-width="3"/>
+                            <rect x="135" y="33" width="70" height="13" rx="4" fill="#38424c"/>
+                            <path d="M135 46 L115 83 H225 L205 46Z" fill="#38424c" stroke="#53606e"/>
+                            <ellipse id="light-bulb" cx="170" cy="83" rx="54" ry="8" fill="#568cef" opacity=".8"/>
+                            <path id="light-beam" d="M118 86 L45 169 H295 L222 86Z" fill="#568cef" opacity=".08"/>
+                            <rect id="lit-object" x="146" y="117" width="48" height="49" rx="2" fill="#568cef" fill-opacity=".28" stroke="#8495a5" stroke-opacity=".6"/>
+                        </svg>
+                        <div class="demo-controls">
+                            <button class="button" type="button" data-light="red" aria-pressed="false">Change light to red</button>
+                            <button class="button" type="button" data-light="blue" aria-pressed="true">Change light to blue</button>
+                            <button class="button" type="button" data-light="green" aria-pressed="false">Change light to green</button>
+                            <button class="button" type="button" data-light="off" aria-pressed="false">Turn off the light</button>
+                        </div>
+                        <p id="demo-status" class="demo-status" aria-live="polite">Command: Set light color to blue</p>
+                        <figcaption>Browser-based illustration of lighting responses. Buttons simulate commands; this is not the original Unreal project or real speech recognition.</figcaption>
+                    </figure>
+
+                </section>
+
+                <!-- 04 / TECHNICAL TAKEAWAYS -->
+                <section id="reflection">
+                    <p class="eyebrow">04 / Technical takeaways</p>
+                    <h2>Technical takeaways</h2>
+                    <p>The project explores alternative input methods, third-party plugin integration and the connection between recognized commands and gameplay state. Potential extensions include handling ambiguous commands, providing feedback when recognition fails and supporting additional interactive objects.</p>
+
+                </section>
+
+            </article>
+        </div>
+    </main>
+    <footer class="wrap footer">
+        <span>© 2026 Santi Cortiña</span>
+        <a href="index.html#projects">Back to projects ↑</a>
+    </footer>
+    <script src="voice-demo.js" defer></script>
+</body>
+</html>

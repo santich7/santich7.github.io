@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Physics-Based Board Game — technical prototype by Santi Cortiña.">
+    <title>Physics-Based Board Game | Santi Cortiña</title>
+    <link rel="stylesheet" href="prototypes.css">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <nav class="wrap navigation" aria-label="Main navigation">
+            <a class="logo" href="index.html">SC<span>.</span></a>
+            <a class="back-link" href="index.html#projects">← All projects</a>
+        </nav>
+    </header>
+    <main id="main" class="wrap">
+        <!-- PROJECT HEADER -->
+        <section class="hero prototype-hero">
+            <p class="eyebrow">Technical prototype / Game programming</p>
+            <h1>Physics-Based Board Game<span>.</span></h1>
+            <p class="subtitle">Dice Simulation, Spatial Detection &amp; Turn-Based Movement</p>
+            <p class="intro">A board game prototype inspired by Mario Party, connecting physical dice throws to character movement and turn-based gameplay.</p>
+            <div class="tags">
+                <span>Unreal Engine</span>
+                <span>Blueprints</span>
+                <span>Raycasting</span>
+                <span>Splines</span>
+            </div>
+            <div class="actions">
+                <a class="button primary" href="#overview">Technical breakdown ↓</a>
+            </div>
+            <!-- Optional cover: add your screenshot inside project-cover. -->
+            <div class="project-cover">
+                <p>TECHNICAL PROTOTYPE</p>
+                <strong style="font-size: clamp(34px, 6vw, 72px);">Physics-Based Board Game<span>.</span></strong>
+                <p>UNREAL ENGINE</p>
+            </div>
+            <dl class="metadata">
+                <div>
+                    <dt>Engine</dt>
+                    <dd>Unreal Engine</dd>
+                </div>
+                <div>
+                    <dt>Language</dt>
+                    <dd>Blueprints</dd>
+                </div>
+                <div>
+                    <dt>Project type</dt>
+                    <dd>Technical prototype</dd>
+                </div>
+                <div>
+                    <dt>Input</dt>
+                    <dd>Mouse</dd>
+                </div>
+                <div>
+                    <dt>Movement</dt>
+                    <dd>Splines</dd>
+                </div>
+                <div>
+                    <dt>Gameplay</dt>
+                    <dd>Turn-based</dd>
+                </div>
+            </dl>
+        </section>
+        <div class="case-layout">
+            <aside class="sidebar">
+                <nav aria-label="Case study contents">
+                    <p class="eyebrow">Contents</p>
+                    <a href="#overview">01 / Project overview</a>
+                    <a href="#dice">02 / Physics-based dice detection</a>
+                    <a href="#movement">03 / Spline-based character movement</a>
+                    <a href="#turns">04 / Turn management</a>
+                    <a href="#reflection">05 / Technical takeaways</a>
+                </nav>
+            </aside>
+            <article class="case-study">
+                <!-- 01 / PROJECT OVERVIEW -->
+                <section id="overview">
+                    <p class="eyebrow">01 / Project overview</p>
+                    <h2>Project overview</h2>
+                    <p>This prototype combines mouse-driven dice manipulation, physics simulation, spatial detection and turn-based character movement. Rather than generating an independent random number, the gameplay result is obtained from the orientation of the physical dice.</p>
+                    <!-- OPTIONAL MEDIA: uncomment after uploading your files.
+                    <figure class="media">
+                        <img
+                            src="assets/board-game-demo.jpg"
+                            alt="Physics-based dice and board gameplay demonstration."
+                            loading="lazy"
+                        >
+                        <figcaption>Physics-based dice and board gameplay demonstration.</figcaption>
+                    </figure>
+                    <figure class="project-video">
+                        <div class="video-frame">
+                            <iframe
+                                src="https://www.youtube.com/embed/VIDEO_ID"
+                                title="Physics-based dice and board gameplay demonstration."
+                                loading="lazy"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                referrerpolicy="strict-origin-when-cross-origin"
+                                allowfullscreen
+                            ></iframe>
+                        </div>
+                        <figcaption>Physics-based dice and board gameplay demonstration.</figcaption>
+                    </figure>
+                    -->
+
+                </section>
+
+                <!-- 02 / PHYSICS-BASED DICE DETECTION -->
+                <section id="dice">
+                    <p class="eyebrow">02 / Physics-based dice detection</p>
+                    <h2>Physics-based dice detection</h2>
+                    <p>Once the dice stops moving, six rays are cast outward, one for each face. Each ray corresponds to its face value. A collider above the play area identifies the upward-facing ray, determining the result of the throw.</p>
+                    <figure class="diagram prototype-diagram">
+                        <h3>Dice face detection using raycasts</h3>
+                        <svg viewBox="0 0 360 295" role="img" aria-labelledby="dice-title dice-desc" xmlns="http://www.w3.org/2000/svg">
+                            <title id="dice-title">Six-ray dice face detection</title>
+                            <desc id="dice-desc">After the dice settles, six face-aligned rays are cast. The upward ray hits the ceiling collider and identifies face six in this example.</desc>
+                            <defs>
+                                <marker id="ray-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+                                    <path d="M0 0 L6 3 L0 6" fill="#6a8498"/>
+                                </marker>
+                                <marker id="hit-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+                                    <path d="M0 0 L6 3 L0 6" fill="#6cdb9b"/>
+                                </marker>
+                            </defs>
+                            <rect x="28" y="12" width="304" height="27" rx="4" fill="#253b4c" stroke="#557387"/>
+                            <text x="180" y="29" text-anchor="middle" fill="#d2e8f4" font-size="11">Ceiling collider</text>
+                            <!-- Six conceptual face directions -->
+                            <g fill="none" stroke="#6a8498" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#ray-arrow)">
+                                <path d="M125 154 L46 154"/>
+                                <path d="M221 154 L312 154"/>
+                                <path d="M180 199 L180 247"/>
+                                <path d="M207 126 L273 78"/>
+                                <path d="M145 178 L80 228"/>
+                            </g>
+                            <path d="M180 104 V40" stroke="#6cdb9b" stroke-width="2.5" stroke-dasharray="5 3" marker-end="url(#hit-arrow)"/>
+                            <circle cx="180" cy="39" r="4" fill="#6cdb9b"/>
+                            <text x="193" y="68" fill="#6cdb9b" font-size="10">Valid hit</text>
+                            <!-- Isometric dice -->
+                            <polygon points="117,126 179,93 243,126 180,159" fill="#bfd3df" stroke="#7594a6"/>
+                            <polygon points="117,126 180,159 180,221 117,187" fill="#7494a8" stroke="#4b677a"/>
+                            <polygon points="180,159 243,126 243,187 180,221" fill="#4a687d" stroke="#3b5567"/>
+                            <g fill="#1a2934">
+                                <ellipse cx="150" cy="122" rx="5" ry="3"/>
+                                <ellipse cx="179" cy="107" rx="5" ry="3"/>
+                                <ellipse cx="179" cy="137" rx="5" ry="3"/>
+                                <ellipse cx="209" cy="122" rx="5" ry="3"/>
+                                <ellipse cx="164" cy="129" rx="5" ry="3"/>
+                                <ellipse cx="194" cy="114" rx="5" ry="3"/>
+                                <circle cx="143" cy="171" r="5"/>
+                                <circle cx="215" cy="160" r="5"/>
+                                <circle cx="202" cy="192" r="5"/>
+                            </g>
+                            <path d="M28 257 H332" stroke="#557387" stroke-width="2"/>
+                            <text x="270" y="249" fill="#aab5c5" font-size="10">Floor</text>
+                            <text x="180" y="280" text-anchor="middle" fill="#6cdb9b" font-size="13">Detected face: 6 (example)</text>
+                        </svg>
+                        <figcaption>Conceptual illustration of the face-aligned raycasts used to identify the upward-facing dice value.</figcaption>
+                    </figure>
+                    <p>The key design decision was to derive the gameplay result from a collision query. This connects the simulated object directly to board movement.</p>
+                    <!-- OPTIONAL MEDIA: uncomment after uploading your files.
+                    <figure class="media">
+                        <img
+                            src="assets/board-game-raycasts.jpg"
+                            alt="Blueprint implementation of dice face detection."
+                            loading="lazy"
+                        >
+                        <figcaption>Blueprint implementation of dice face detection.</figcaption>
+                    </figure>
+                    <figure class="project-video">
+                        <div class="video-frame">
+                            <iframe
+                                src="https://www.youtube.com/embed/VIDEO_ID"
+                                title="Blueprint implementation of dice face detection."
+                                loading="lazy"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                referrerpolicy="strict-origin-when-cross-origin"
+                                allowfullscreen
+                            ></iframe>
+                        </div>
+                        <figcaption>Blueprint implementation of dice face detection.</figcaption>
+                    </figure>
+                    -->
+
+                </section>
+
+                <!-- 03 / SPLINE-BASED CHARACTER MOVEMENT -->
+                <section id="movement">
+                    <p class="eyebrow">03 / Spline-based character movement</p>
+                    <h2>Spline-based character movement</h2>
+                    <p>I used Unreal Engine Splines to define movement paths across the board. The detected dice value determines how many spaces the active character advances.</p>
+                    <figure class="diagram prototype-diagram">
+                        <h3>Spline-based board traversal</h3>
+                        <svg viewBox="0 0 340 205" role="img" aria-labelledby="spline-title" xmlns="http://www.w3.org/2000/svg">
+                            <title id="spline-title">Example movement of six spaces along a board spline</title>
+                            <path d="M30 145 H165 Q190 145 190 120 V65 Q190 40 215 40 H310" stroke="#557387" stroke-width="3" stroke-dasharray="5 4" fill="none"/>
+                            <g font-size="12" text-anchor="middle" fill="#eef2f7">
+                                <rect x="12" y="127" width="36" height="36" rx="6" fill="#192630" stroke="#557387"/>
+                                <text x="30" y="149">0</text>
+                                <rect x="62" y="127" width="36" height="36" rx="6" fill="#192630" stroke="#557387"/>
+                                <text x="80" y="149">1</text>
+                                <rect x="112" y="127" width="36" height="36" rx="6" fill="#192630" stroke="#557387"/>
+                                <text x="130" y="149">2</text>
+                                <rect x="162" y="122" width="36" height="36" rx="6" fill="#192630" stroke="#557387"/>
+                                <text x="180" y="144">3</text>
+                                <rect x="172" y="72" width="36" height="36" rx="6" fill="#192630" stroke="#557387"/>
+                                <text x="190" y="94">4</text>
+                                <rect x="197" y="22" width="36" height="36" rx="6" fill="#192630" stroke="#557387"/>
+                                <text x="215" y="44">5</text>
+                                <rect x="247" y="22" width="36" height="36" rx="6" fill="#295b68" stroke="#8bd5ef"/>
+                                <text x="265" y="44">6</text>
+                                <rect x="292" y="22" width="36" height="36" rx="6" fill="#192630" stroke="#557387"/>
+                                <text x="310" y="44">7</text>
+                            </g>
+                            <circle cx="30" cy="112" r="9" fill="#8bd5ef"/>
+                            <path d="M30 122 V133" stroke="#8bd5ef" stroke-width="2"/>
+                            <text x="30" y="93" text-anchor="middle" font-size="10" fill="#8bd5ef">Player</text>
+                            <text x="265" y="12" text-anchor="middle" font-size="10" fill="#8bd5ef">Destination</text>
+                            <text x="170" y="190" text-anchor="middle" font-size="12" fill="#8bd5ef">Dice result: +6 spaces</text>
+                        </svg>
+                        <figcaption>Illustrative board path. The detected dice value determines the number of spaces to advance.</figcaption>
+                    </figure>
+                    <!-- OPTIONAL MEDIA: uncomment after uploading your files.
+                    <figure class="media">
+                        <img
+                            src="assets/board-game-splines.jpg"
+                            alt="Spline-based character movement in Unreal Engine."
+                            loading="lazy"
+                        >
+                        <figcaption>Spline-based character movement in Unreal Engine.</figcaption>
+                    </figure>
+                    <figure class="project-video">
+                        <div class="video-frame">
+                            <iframe
+                                src="https://www.youtube.com/embed/VIDEO_ID"
+                                title="Spline-based character movement in Unreal Engine."
+                                loading="lazy"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                referrerpolicy="strict-origin-when-cross-origin"
+                                allowfullscreen
+                            ></iframe>
+                        </div>
+                        <figcaption>Spline-based character movement in Unreal Engine.</figcaption>
+                    </figure>
+                    -->
+
+                </section>
+
+                <!-- 04 / TURN MANAGEMENT -->
+                <section id="turns">
+                    <p class="eyebrow">04 / Turn management</p>
+                    <h2>Turn management</h2>
+                    <p>The prototype includes a turn system for multiple characters. The active character throws the dice, moves according to its result and passes control to the next turn.</p>
+                    <figure class="diagram prototype-diagram">
+                        <h3>Turn-based gameplay algorithm</h3>
+                        <div class="node ">
+                            <strong>Start player turn</strong>
+                            <small>Activate the current character</small>
+                        </div>
+                        <div class="arrow" aria-hidden="true">↓</div>
+                        <div class="node ">
+                            <strong>Grab and throw dice</strong>
+                            <small>Mouse input and physics simulation</small>
+                        </div>
+                        <div class="arrow" aria-hidden="true">↓</div>
+                        <div class="node validation">
+                            <strong>Wait until dice stops</strong>
+                            <small>Wait for the physical result</small>
+                        </div>
+                        <div class="arrow" aria-hidden="true">↓</div>
+                        <div class="node validation">
+                            <strong>Cast six rays</strong>
+                            <small>Detect the ceiling collider</small>
+                        </div>
+                        <div class="arrow" aria-hidden="true">↓</div>
+                        <div class="node ">
+                            <strong>Read face value</strong>
+                            <small>Determine the number of spaces</small>
+                        </div>
+                        <div class="arrow" aria-hidden="true">↓</div>
+                        <div class="node ">
+                            <strong>Spline-based movement</strong>
+                            <small>Advance the character</small>
+                        </div>
+                        <div class="arrow" aria-hidden="true">↓</div>
+                        <div class="node ">
+                            <strong>Next player turn</strong>
+                            <small>Continue the gameplay loop</small>
+                        </div>
+                        <figcaption>Simplified gameplay flow connecting physical interaction, spatial detection and turn-based movement.</figcaption>
+                    </figure>
+
+                </section>
+
+                <!-- 05 / TECHNICAL TAKEAWAYS -->
+                <section id="reflection">
+                    <p class="eyebrow">05 / Technical takeaways</p>
+                    <h2>Technical takeaways</h2>
+                    <p>This prototype explores how physics, collision queries and spatial paths can be combined with discrete gameplay rules. A useful next improvement would be testing ambiguous dice orientations, such as a dice resting on an edge, before accepting a result.</p>
+
+                </section>
+
+            </article>
+        </div>
+    </main>
+    <footer class="wrap footer">
+        <span>© 2026 Santi Cortiña</span>
+        <a href="index.html#projects">Back to projects ↑</a>
+    </footer>
+
+</body>
+</html>
