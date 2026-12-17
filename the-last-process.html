@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Last Process | Santiago Cortiña Hevia</title>
+<meta name="description" content="How I built a desktop horror game with Unreal Engine 5, UMG and a native Windows plugin.">
+<link rel="stylesheet" href="style.css">
+<style>
+main{padding-block:52px} .art{display:block;width:100%;border-radius:16px;border:1px solid var(--line)}
+main h1{font-size:clamp(38px,7vw,80px);margin:14px 0;line-height:1.04;letter-spacing:-.05em}
+main h2{font-size:clamp(26px,4vw,40px);line-height:1.15;margin:12px 0 20px}
+main p:not(.eyebrow){color:var(--muted);max-width:70ch}main section{padding:42px 0;border-top:1px solid var(--line)}
+.lead{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;margin:32px 0 44px}
+.lead>div{max-width:730px}.lead p{font-size:18px}.lead .eyebrow{font-size:12px}
+.desk{background:#00334a url(assets/tlp/Wallpaper.png) center/cover;padding:24px;display:grid;grid-template-columns:86px 1fr;align-items:center;gap:5%;border-radius:14px 14px 0 0;margin-top:24px}
+.desk button{display:block;color:white;text-shadow:1px 1px 3px black;background:transparent;border:1px solid transparent;width:100%;padding:8px 0;font:14px system-ui;cursor:pointer}
+.desk button:hover,.desk button[aria-pressed=true]{background:#529ce250;border-color:#94cefc}
+button img{display:block;width:42px;height:42px;object-fit:contain;margin:0 auto 4px}
+.panel,.bar{background:#d4d1c9;color:#131619;border:3px outset #eee;font:16px/1.5 Arial,sans-serif}
+.panel{max-width:600px;box-shadow:8px 12px 30px #0005}.panel b{display:block;background:linear-gradient(90deg,#082762,#3577ad);color:white;padding:5px 10px}.panel div{padding:22px;min-height:145px}.bar{padding:4px 10px;font-size:14px}
+.row{display:grid;grid-template-columns:1fr minmax(0,347px);gap:6%;align-items:center;padding:30px 0}.row img{width:100%;border-radius:6px;border:1px solid var(--line)}.row h3{font-size:23px;margin:0}
+small{display:block;color:var(--muted);margin:12px 0}main a:not(.btn){color:var(--accent)}
+@media(max-width:740px){.row{display:block}.desk{display:block;padding:12px}.desk aside{display:flex;margin-bottom:12px}.panel div{padding:14px}.row img{max-width:347px}main{padding-top:24px}}
+</style></head>
+<body><header><nav class="wrap"><a class="logo" href="index.html">SC<span>.</span></a><a href="index.html#projects">← All projects</a></nav></header>
+<main class="wrap">
+<img class="art" src="assets/tlp/banner.png" alt="The Last Process promotional banner">
+<div class="lead"><div><p class="eyebrow">GAMEPLAY PROGRAMMING / WINDOWS</p><h1>The Last Process</h1>
+<p>Your job is to recover Project Echo, an unfinished game left behind by a missing developer. You launch a test level, check your inbox and follow the instructions. Then a message arrives outside the game.</p>
+<div class="tags"><span>Unreal Engine 5.4</span><span>C++</span><span>Blueprints</span><span>UMG</span><span>Win32</span></div></div>
+<a class="btn primary" href="https://duckloopstudios.itch.io/the-last-process-demo">Get the Windows demo ↗</a></div>
+<section><p class="eyebrow">01 / INTERACTIVE WALKTHROUGH</p><h2>Explore PituOS</h2>
+<p>Choose an app to follow a recovery task. This browser example uses the game’s desktop artwork and sample messages. All interactions stay on this page.</p>
+<div class="desk"><aside aria-label="Applications">
+<button aria-pressed="true"><img src="assets/tlp/Mail.png" alt="">Mail</button>
+<button aria-pressed="false"><img src="assets/tlp/Folder.png" alt="">Files</button>
+<button aria-pressed="false"><img src="assets/tlp/Project.png" alt="">Project Echo</button></aside>
+<div class="panel" aria-live="polite"><b>PituOS Mail</b><div>From: Project Recovery Department<br><br>Welcome aboard. Open Files and read README.txt before running the first build.</div></div></div>
+<div class="bar">PituOS　 |　 <span>Mail</span></div>
+<small>Interactive reconstruction · The screenshots below are from the Windows demo.</small></section>
+<section><p class="eyebrow">02 / ENGINEERING</p><h2>Building a game inside a desktop</h2>
+<div class="row"><div><h3>A desktop with its own rules</h3><p>I built a shell in Unreal that starts with a boot sequence. Each app has a window and a taskbar entry. Clicking a window brings it forward, minimizing it preserves its state, and restoring it returns focus to the app.</p><p>Mouse clicks, scroll ticks and a looping hard drive sound give the desktop a physical presence.</p></div><img src="assets/tlp/boot.png" alt="PituOS startup screen"></div>
+<div class="row"><div><h3>Mail, Paint and settings</h3><p>Incoming mail updates the unread count and triggers a desktop notification. A player can leave a message open while drawing in Paint, then use Save As to export the drawing to Windows.</p><p>Settings separate desktop sounds, gameplay, music and master volume. Players can also adjust sensitivity or clear their progress to replay the demo.</p></div><img src="assets/tlp/paint.png" alt="Paint running alongside the PituOS inbox"></div>
+<div class="row"><div><h3>Who owns the mouse?</h3><p>Project Echo launches a playable 3D level inside a desktop window. Clicking inside hands control to the first-person character. Escape releases the cursor so the player can check an email without closing the level.</p><p>Closing the window is a separate operation. I had to unload the level and clear the character reference so reopening the build would spawn a fresh character.</p></div><img src="assets/tlp/game.png" alt="Project Echo launcher with a first-person test level in a window"></div>
+<div class="row"><div><h3>Files as story triggers</h3><p>File Explorer lets players inspect project folders and read development notes. A missing build in the launcher gives them a reason to compare the files against their instructions. The same interface that teaches the recovery task later makes an unexpected change easy to spot.</p></div><img src="assets/tlp/files.png" alt="File Explorer with two development notes open"></div></section>
+<section><p class="eyebrow">03 / NATIVE INTEGRATION</p><h2>When the game loses focus</h2>
+<p>I developed DesktopHorrorFramework, a C++ plugin that exposes Windows actions to Unreal Blueprints. A scripted event can minimize the game, open a folder in Windows Explorer, display a native dialog or schedule a Windows notification.</p>
+<p>Timing matters here. If the audio cuts out when the player switches windows, the scene feels over. I kept typing and window sounds audible in the background so the player can follow the sequence while Unreal is minimized.</p>
+<a href="win32.html">Explore the earlier Windows API prototype →</a></section>
+<small>Promotional artwork created with AI assistance. I used ChatGPT and Codex to assist with development and implementation.</small>
+<a href="index.html#projects">← Back to featured projects</a></main>
+<script>
+const apps=document.querySelectorAll('.desk button'), title=document.querySelector('.panel b'), body=document.querySelector('.panel div');
+const pages=[[title.textContent,body.innerHTML],['Files / README.txt','Project Echo · Recovery notes<br><br>Start with Test Map. Check movement and find the exit switch. Open Project Echo to inspect the available builds.'],['Project Echo / Local builds','Test Map — Ready<br>Prototype — Missing<br><br>One build is missing from this machine. Check the recovery instructions in Mail.']];
+apps.forEach((button,i)=>button.onclick=()=>{
+apps.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+title.textContent=pages[i][0];body.innerHTML=pages[i][1];document.querySelector('.bar span').textContent=button.textContent;
+});
+</script></body></html>
