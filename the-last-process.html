@@ -30,24 +30,63 @@ code{color:var(--accent);overflow-wrap:anywhere}.branch button{padding:9px 20px;
 .branch button:is(:hover,:focus-visible,[aria-pressed=true]){color:var(--bg);background:var(--accent)}
 .branch output{display:block;margin:14px 0 0;color:var(--accent);font-family:monospace;font-size:16px}
 #plugin h2{overflow-wrap:anywhere;font-size:clamp(21px,4vw,40px)}
-</style></head>
+.steps{max-width:74ch;color:var(--muted);padding-left:24px}.steps li{padding:5px 0 8px 6px}.steps li::marker{color:var(--accent)}main section>h3{margin:28px 0 10px;font-size:23px}.lead h2{color:var(--muted);font-size:clamp(20px,3vw,30px)}.lead .actions{margin:0}.lead{gap:16px}</style></head>
 <body><header><nav class="wrap"><a class="logo" href="index.html">SC<span>.</span></a><a href="index.html#projects">← All projects</a></nav></header>
 <main class="wrap">
 <img class="art" src="assets/tlp/banner.png" alt="The Last Process promotional banner">
-<div class="lead"><div><p class="eyebrow">GAMEPLAY PROGRAMMING / WINDOWS</p><h1>The Last Process</h1>
-<p>Your job is to recover Project Echo, an unfinished game left behind by a missing developer. You launch a test level, check your inbox and follow the instructions. Then a message arrives outside the game.</p>
+<div class="lead"><div><p class="eyebrow">INDEPENDENT PROJECT / PLAYABLE DEMO</p><h1>The Last Process</h1>
+<h2>Gameplay &amp; Systems Programming</h2>
+<p>A single-player psychological horror game set inside a simulated desktop. Your assignment is to recover Project Echo, the game they left unfinished.</p>
 <div class="tags"><span>Unreal Engine 5.4</span><span>C++</span><span>Blueprints</span><span>UMG</span><span>Win32</span></div></div>
-<a class="btn primary" href="https://duckloopstudios.itch.io/the-last-process-demo">Get the Windows demo ↗</a></div>
-<div class="chapters"><a href="#actor">Actor_00 on Windows ↓</a><a href="#plugin">C++ plugin ↓</a><a href="#intro">PituOS walkthrough ↓</a></div>
-<section id="actor"><p class="eyebrow">01 / WINDOWS GAMEPLAY</p><h2>Closing the window is an answer</h2>
-<p>When the game minimizes, Actor_00 is still talking. A small window appears over the player’s browser. It types, pauses, corrects itself and asks a question. Even clicking the Windows close button gives the character something to react to.</p>
-<figure data-clip="actor"><img src="assets/tlp/actor.jpg" alt="Actor_00 recalls a room of mannequins in a native window over browser search results"><figcaption>Actor_00 on Windows · Gameplay capture · Story spoilers and horror imagery</figcaption></figure>
+<div class="actions"><a class="btn primary" href="https://duckloopstudios.itch.io/the-last-process-demo">Get the Windows demo ↗</a><a class="btn" href="#systems">Technical breakdown ↓</a></div></div>
+<div role="navigation" class="chapters" aria-label="Project contents"><a href="#intro">01 / Overview</a><a href="#role">02 / My role</a><a href="#systems">03 / PituOS</a><a href="#actor">04 / Windows gameplay</a><a href="#plugin">05 / C++ plugin</a></div>
+<section id="intro"><p class="eyebrow">01 / PROJECT OVERVIEW</p><h2>Your first assignment</h2>
+<p>PituOS boots up and a welcome email asks you to test the first available build. You open Project Echo, step into a first-person puzzle level and check whether you can reach the exit.</p>
+<p>Back at the desktop, the launcher lists several missing builds. The developer’s notes offer clues about what to recover next. As you piece the project back together, you start to wonder who else is using the computer.</p>
+<figure><video controls playsinline preload="none" poster="assets/tlp/intro.jpg" aria-label="PituOS startup and applications" src="assets/tlp/intro.mp4"></video><figcaption>PituOS · Startup and applications · Gameplay capture</figcaption></figure></section>
+<section id="role"><p class="eyebrow">02 / RESPONSIBILITIES</p><h2>My role</h2>
+<p>I designed the recovery tasks and programmed both sides of the experience. I built the desktop and its applications, connected the launcher to playable Unreal levels, and wrote the story logic that ties emails, files and player decisions together.</p>
+<p>I also developed DesktopHorrorFramework, a C++ plugin that lets me build Windows interactions in Unreal Engine Blueprints. That became the foundation for the second half of the demo.</p></section>
+<section id="systems"><p class="eyebrow">03 / GAMEPLAY SYSTEMS</p><h2>Building PituOS</h2>
+<h3>Explore the desktop</h3>
+<p>Choose an app to follow a recovery task. This browser example uses the game’s desktop artwork and sample messages. All interactions stay on this page.</p>
+<div class="desk"><aside aria-label="Applications">
+<button aria-pressed="true"><img src="assets/tlp/Mail.png" alt="">Mail</button>
+<button aria-pressed="false"><img src="assets/tlp/Folder.png" alt="">Files</button>
+<button aria-pressed="false"><img src="assets/tlp/Project.png" alt="">Project Echo</button></aside>
+<div class="panel" aria-live="polite"><b>PituOS Mail</b><div>From: Project Recovery Department<br><br>Welcome aboard. Open Files and read README.txt before running the first build.</div></div></div>
+<div class="bar">PituOS　 |　 <span>Mail</span></div>
+<small>Interactive reconstruction · The screenshots below are from the Windows demo.</small><div class="row"><div><h3>A desktop with its own rules</h3><p>I built a shell in Unreal that starts with a boot sequence. Each app has a window and a taskbar entry. Clicking a window brings it forward, minimizing it preserves its state, and restoring it returns focus to the app.</p><p>Mouse clicks, scroll ticks and a looping hard drive sound give the desktop a physical presence.</p></div><img src="assets/tlp/boot.png" alt="PituOS startup screen"></div>
+<div class="row"><div><h3>Mail, Paint and settings</h3><p>Incoming mail updates the unread count and triggers a desktop notification. A player can leave a message open while drawing in Paint, then use Save As to export the drawing to Windows.</p><p>Settings separate desktop sounds, gameplay, music and master volume. Players can also adjust sensitivity or clear their progress to replay the demo.</p></div><img src="assets/tlp/paint.png" alt="Paint running alongside the PituOS inbox"></div>
+<div class="row"><div><h3>Who owns the mouse?</h3><p>Project Echo launches a playable 3D level inside a desktop window. Clicking inside hands control to the first-person character. Escape releases the cursor so the player can check an email without closing the level.</p><p>Closing the window is a separate operation. I had to unload the level and clear the character reference so reopening the build would spawn a fresh character.</p></div><img src="assets/tlp/game.png" alt="Project Echo launcher with a first-person test level in a window"></div>
+<div class="row"><div><h3>Files as story triggers</h3><p>File Explorer lets players inspect project folders and read development notes. A missing build in the launcher gives them a reason to compare the files against their instructions. The same interface that teaches the recovery task later makes an unexpected change easy to spot.</p></div><img src="assets/tlp/files.png" alt="File Explorer with two development notes open"></div>
+<h3>How File Explorer works</h3>
+<p>I separated the Explorer interface from the virtual file system. The Slate interface handles folder navigation, history, search and list or icon views. <code>UPituFileManager</code> manages the files behind those views. Its Blueprint nodes let a story event change the same files that the player sees in Explorer.</p>
+<div class="blocks"><article><h3>Organizing files</h3><p>Blueprints can create files and folders, look up an item by ID, check whether it exists, read or write its contents, and move, copy or rename it. A folder path can change while the story still refers to the same item by ID.</p></article>
+<article><h3>Deletion and recovery</h3><p>Deleting a virtual file sends it to the Recycle Bin. Separate nodes restore it or delete it permanently from PituOS. These actions operate on the simulated file system.</p></article>
+<article><h3>Story conditions</h3><p>Blueprints can mark a file as hidden, locked, read-only or corrupted. For example, I can put a note in a folder early, then clear its hidden flag when the player completes a test.</p></article></div></section>
+<section id="actor"><p class="eyebrow">04 / WINDOWS GAMEPLAY · SPOILERS</p><h2>When Actor_00 reaches Windows</h2>
+<p>Until this point, every clue has appeared inside PituOS. Then Unreal minimizes and Actor_00 keeps talking on the player’s actual desktop. A small window appears over the player’s browser. It types, pauses, corrects itself and asks a question. Even clicking the Windows close button gives the character something to react to.</p>
+<figure><video controls playsinline preload="none" poster="assets/tlp/actor.jpg" aria-label="Actor_00 on Windows" src="assets/tlp/actor.mp4"></video><figcaption>Actor_00 on Windows · Gameplay capture · Story spoilers and horror imagery</figcaption></figure>
 <p>The character searches the web to understand people, shares images and leaves files for the player to inspect in Windows Explorer. Later, the player has to find Actor_00 as its window moves between positions. A second monitor gives it another place to hide.</p>
 <div class="branch"><h3>Try one dialogue branch</h3><p>Actor_00 asks, “Can you see this?” Choose a response or simulate closing the panel. This web example uses the game’s dialogue and stays inside the page.</p>
 <button type="button" data-answer="0">Yes</button><button type="button" data-answer="1">No</button><button type="button" data-answer="2">× Close window</button>
 <output aria-live="polite">Waiting for input…</output></div></section>
-<section id="plugin"><p class="eyebrow">02 / CUSTOM UNREAL ENGINE PLUGIN</p><h2>DesktopHorrorFramework</h2>
-<p>I separated the Windows integration from the story. The plugin handles native windows, files, notifications and audio. The game’s <code>UEchoStory</code> class decides when Actor_00 appears, what it says and how the next scene changes. Selected controls are also available as Blueprint nodes.</p>
+<section id="plugin"><p class="eyebrow">05 / CUSTOM UNREAL ENGINE PLUGIN</p><h2>DesktopHorrorFramework</h2>
+<p>I separated the Windows integration from the story. The plugin handles native windows, files, notifications and audio. The game’s <code>UEchoStory</code> class decides when Actor_00 appears, what it says and how the next scene changes. I exposed the C++ functions as Blueprint nodes with <code>BlueprintCallable</code> for actions and <code>BlueprintPure</code> for queries. This lets me change the sequence of events in a Blueprint graph without rewriting the Windows code.</p>
+
+<h3>Example 1 · Script a native window</h3>
+<p>In Blueprints, I get the Desktop Surface subsystem and pass a panel configuration to <code>OpenPanel</code>. I choose the title, text, buttons, monitor, position and typing speed. The <code>Displays</code> node lists the available monitors. I save the handle returned by <code>OpenPanel</code> so a later event can change the message with <code>UpdatePanel</code>, hide or reveal it with <code>SetPanelVisible</code>, or close it with <code>ClosePanel</code>. Blueprints can also listen for <code>PanelOpened</code> and <code>PanelClosed</code> events.</p>
+<p>For a simple alert, <code>ShowWindowsMessage</code> displays a standard Windows dialog. A separate <code>MinimizeGameWindow</code> node controls when the player sees the real desktop.</p>
+<h3>Example 2 · Leave a clue in Windows Explorer</h3>
+<p>The plugin’s file nodes work with real files under a recovery directory. Here is how I can build a clue from a Blueprint event.</p>
+<ol class="steps"><li><code>GetRecoveryRoot</code> returns the base directory. <code>CreateFolder</code> creates a subfolder for the clue.</li>
+<li><code>DoesFileExist</code> checks for a previous note. If it is missing, <code>CreateTextFile</code> writes the filename and text I supplied. Overwriting is off by default.</li>
+<li>After a successful write, <code>OpenFolder</code> opens the directory in Windows Explorer. The player can inspect the file while Unreal is minimized.</li>
+<li><code>ReadTextFile</code> lets a later event check the contents and choose what happens next.</li></ol>
+<h3>Example 3 · Time a notification</h3>
+<p>I can show a Windows notice immediately or schedule an alarm, check whether it is pending and cancel it if the player reaches the next story event first. The audio nodes let me play and stop a native WAV cue independently of the game window.</p>
+<h3>Inside the C++ implementation</h3>
 <div class="blocks">
 <article><h3>Native panels</h3><p><code>UDesktopSurfaceSubsystem</code> creates Win32 windows with <code>CreateWindowExW</code>. Each <code>FDesktopPanel</code> describes the text, typing speed, buttons, position and lifetime. Opening a panel returns a handle so the game can update or close that specific window.</p></article>
 <article><h3>Monitor selection</h3><p>The plugin enumerates displays with <code>EnumDisplayMonitors</code> and locates Unreal with <code>MonitorFromWindow</code>. The story can put a message on the other screen or change the dialogue when the player has one display.</p></article>
@@ -58,20 +97,6 @@ code{color:var(--accent);overflow-wrap:anywhere}.branch button{padding:9px 20px;
 <h3>How the close button reaches the story</h3>
 <p>In <code>OutsideChapter.cpp</code>, the chapter reads the panel result and sets one of three flags. Closing the panel sets <code>C3_Closed</code>. The next dialogue checks that flag and Actor_00 replies, “You closed me again.” The native window never needs to know who Actor_00 is.</p>
 <a href="win32.html">See the earlier Windows API prototype →</a></section>
-<section id="intro"><p class="eyebrow">03 / PITUOS</p><h2>Before Windows takes over</h2><p>The first few minutes teach the player to trust a simulated operating system. Mail gives them their assignment, Files holds the project notes and Project Echo launches a playable build.</p><figure data-clip="intro"><img src="assets/tlp/intro.jpg" alt="PituOS File Explorer and README during the opening assignment"><figcaption>PituOS · Startup and applications · Gameplay capture</figcaption></figure><h3>Explore the desktop</h3>
-<p>Choose an app to follow a recovery task. This browser example uses the game’s desktop artwork and sample messages. All interactions stay on this page.</p>
-<div class="desk"><aside aria-label="Applications">
-<button aria-pressed="true"><img src="assets/tlp/Mail.png" alt="">Mail</button>
-<button aria-pressed="false"><img src="assets/tlp/Folder.png" alt="">Files</button>
-<button aria-pressed="false"><img src="assets/tlp/Project.png" alt="">Project Echo</button></aside>
-<div class="panel" aria-live="polite"><b>PituOS Mail</b><div>From: Project Recovery Department<br><br>Welcome aboard. Open Files and read README.txt before running the first build.</div></div></div>
-<div class="bar">PituOS　 |　 <span>Mail</span></div>
-<small>Interactive reconstruction · The screenshots below are from the Windows demo.</small></section>
-<section><p class="eyebrow">04 / ENGINEERING</p><h2>Building a game inside a desktop</h2>
-<div class="row"><div><h3>A desktop with its own rules</h3><p>I built a shell in Unreal that starts with a boot sequence. Each app has a window and a taskbar entry. Clicking a window brings it forward, minimizing it preserves its state, and restoring it returns focus to the app.</p><p>Mouse clicks, scroll ticks and a looping hard drive sound give the desktop a physical presence.</p></div><img src="assets/tlp/boot.png" alt="PituOS startup screen"></div>
-<div class="row"><div><h3>Mail, Paint and settings</h3><p>Incoming mail updates the unread count and triggers a desktop notification. A player can leave a message open while drawing in Paint, then use Save As to export the drawing to Windows.</p><p>Settings separate desktop sounds, gameplay, music and master volume. Players can also adjust sensitivity or clear their progress to replay the demo.</p></div><img src="assets/tlp/paint.png" alt="Paint running alongside the PituOS inbox"></div>
-<div class="row"><div><h3>Who owns the mouse?</h3><p>Project Echo launches a playable 3D level inside a desktop window. Clicking inside hands control to the first-person character. Escape releases the cursor so the player can check an email without closing the level.</p><p>Closing the window is a separate operation. I had to unload the level and clear the character reference so reopening the build would spawn a fresh character.</p></div><img src="assets/tlp/game.png" alt="Project Echo launcher with a first-person test level in a window"></div>
-<div class="row"><div><h3>Files as story triggers</h3><p>File Explorer lets players inspect project folders and read development notes. A missing build in the launcher gives them a reason to compare the files against their instructions. The same interface that teaches the recovery task later makes an unexpected change easy to spot.</p></div><img src="assets/tlp/files.png" alt="File Explorer with two development notes open"></div></section>
 <small>Promotional artwork created with AI assistance. I used ChatGPT and Codex to assist with development and implementation.</small>
 <a href="index.html#projects">← Back to featured projects</a></main>
 <script>
@@ -81,18 +106,6 @@ choices.forEach(choice=>choice.onclick=()=>{
  choices.forEach(b=>b.setAttribute('aria-pressed',String(b===choice)));
  document.querySelector('.branch output').textContent='Actor_00 > '+replies[choice.dataset.answer];
 });
-// Add the edited MP4 paths once the two cuts are ready.
-const clips={intro:'',actor:''};
-document.querySelectorAll('[data-clip]').forEach(figure=>{
- const src=clips[figure.dataset.clip];
- if(!src)return;
- const image=figure.querySelector('img'),video=document.createElement('video');
- video.controls=true;video.playsInline=true;video.preload='metadata';video.poster=image.src;
- video.setAttribute('aria-label',figure.querySelector('figcaption').textContent);
- video.onerror=()=>video.replaceWith(image);
- image.replaceWith(video);video.src=src;
-});
-
 const apps=document.querySelectorAll('.desk button'), title=document.querySelector('.panel b'), body=document.querySelector('.panel div');
 const pages=[[title.textContent,body.innerHTML],['Files / README.txt','Project Echo · Recovery notes<br><br>Start with Test Map. Check movement and find the exit switch. Open Project Echo to inspect the available builds.'],['Project Echo / Local builds','Test Map — Ready<br>Prototype — Missing<br><br>One build is missing from this machine. Check the recovery instructions in Mail.']];
 apps.forEach((button,i)=>button.onclick=()=>{
